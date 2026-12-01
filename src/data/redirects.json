@@ -1,0 +1,101 @@
+{
+ "_about": "Old Rank Math redirects (17 rules, checked live 2026-12-01; hits from Rank Math). /blog/ follows the live site (/blog-page/). The two wp-login.php rules (with query strings) are one rule here. Applied in vercel.json; use this list for any other host.",
+ "redirects": [
+  {
+   "from": "/about-us/",
+   "to": "/about/",
+   "status": 301,
+   "old_hits": 333
+  },
+  {
+   "from": "/summer-camp-scholarship-2/",
+   "to": "/summer-camp-scholarship/",
+   "status": 301,
+   "old_hits": 1428
+  },
+  {
+   "from": "/effective-test-prep-for-the-act-sat-2/",
+   "to": "/effective-test-prep-for-the-act-sat/",
+   "status": 301,
+   "old_hits": 272
+  },
+  {
+   "from": "/blog/",
+   "to": "/blog-page/",
+   "status": 301,
+   "old_hits": 7
+  },
+  {
+   "from": "/should-your-graduating-senior-take-a-gap-year/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 55
+  },
+  {
+   "from": "/college-and-career-talk/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 148
+  },
+  {
+   "from": "/aaron-greenes-thoughts-regarding-covid-19/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 113
+  },
+  {
+   "from": "/meet-college-liftoffs-newest-advisors/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 84
+  },
+  {
+   "from": "/contact-test/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 89
+  },
+  {
+   "from": "/workplace-ghostbusters/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 188
+  },
+  {
+   "from": "/building-a-standout-resume/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 53
+  },
+  {
+   "from": "/home-obsolete/",
+   "to": "/",
+   "status": 301,
+   "old_hits": 18
+  },
+  {
+   "from": "/financial-planners/florida/",
+   "to": "/financial-planners/",
+   "status": 301,
+   "old_hits": 0
+  },
+  {
+   "from": "/financial-planners/california/",
+   "to": "/financial-planners/",
+   "status": 301,
+   "old_hits": 0
+  },
+  {
+   "from": "/financial-planners/texas/",
+   "to": "/financial-planners/",
+   "status": 301,
+   "old_hits": 0
+  },
+  {
+   "from": "/wp-login.php",
+   "to": "/",
+   "status": 301,
+   "old_hits": 0
+  }
+ ]
+}

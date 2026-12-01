@@ -500,9 +500,9 @@ def r_guides(arg, ctx):
 
 # Where each form posts its data (multipart FormData). Leave empty until the CRM
 # webhook exists; an empty endpoint keeps the "not connected yet" review message.
-FORM_ENDPOINTS = {"contact": "", "resource": "", "educator": "", "planner": "", "profile": ""}
-FORM_NAMES = {"contact": "Website contact", "resource": "Free resource request",
-              "educator": "Educator inquiry", "planner": "Financial planner inquiry", "profile": "Team profile inquiry"}
+# One lead form for the whole site (the contact form), as decided on 2026-12-01: every page
+# collects the same lead and the team follows up by phone or email. page_path says where it came from.
+FORM_ENDPOINT = ""
 
 CONSENT = "By submitting this form, I agree to receive email communications from Pathfinders College &amp; Career Advisors related to my inquiry."
 
@@ -526,68 +526,35 @@ def field(name, label, typ="text", required=False, full=False, auto=None, option
 GRAD_YEARS = [str(y) for y in range(NOW.year, NOW.year + 6)] + ["Other / not sure"]
 
 
+_FORM_COUNT = [0]
+
+
 def r_form(kind, ctx):
-    pick = None
-    if kind.startswith("resource:"):  # resource form with one guide already chosen
-        kind, pick = "resource", int(kind.split(":")[1])
-    if kind in ("educator", "planner"):
-        fields = [field("full_name", "Full name", required=True, full=True, auto="name"),
-                  field("email", "Email", "email", True, auto="email"),
-                  field("phone", "Phone number", "tel", auto="tel"),
-                  field("organization", "Organization" if kind == "educator" else "Firm / organization", auto="organization"),
-                  field("zip", "ZIP code", auto="postal-code")]
-        if kind == "educator":
-            fields.append(field("support_needed", "What resources or support can we provide to your school?", full=True, rows=4))
-        title = "Give every student your guidance and support." if kind == "educator" else "Provide your clients with something they can’t get anywhere else."
-        sub = "Tell us a little about your school or district and we’ll be in touch." if kind == "educator" else "Tell us about your practice and we’ll show you how a partnership works."
-        btn, success = "Get in touch", "Thank you. Our team will contact you shortly."
-    elif kind == "resource":
-        fields = [field("first_name", "First name", required=True, auto="given-name"),
-                  field("last_name", "Last name", required=True, auto="family-name"),
-                  field("email", "Email", "email", True, full=True, auto="email"),
-                  field("grad_year", "Student graduation year", options=GRAD_YEARS),
-                  field("resource", "Which resource would you like?", required=True, options=[g[0] for g in GUIDES])]
-        title, sub = "Send me the free guide", "We’ll email the PDF to you right away."
-        btn, success = "Send me the resource", "Thank you. Check your inbox for your guide."
-    elif kind == "profile":
-        fields = [field("full_name", "Full name", required=True, full=True, auto="name"),
-                  field("phone", "Phone number", "tel", auto="tel"),
-                  field("email", "Email", "email", True, auto="email"),
-                  field("student_name", "Student&rsquo;s name"),
-                  field("grad_year", "Graduation year", options=GRAD_YEARS),
-                  field("referral", "Who can we thank for your interest in our services?", full=True)]
-        title, sub = "Get in touch for all the support you need on your path to a bright future.", "Tell us about your student and we&rsquo;ll be in touch."
-        btn, success = "Send", "Thank you. A member of our team will reply soon."
-    else:  # contact
-        fields = [field("first_name", "First name", required=True, auto="given-name"),
-                  field("last_name", "Last name", required=True, auto="family-name"),
-                  field("email", "Email", "email", True, auto="email"),
-                  field("phone", "Phone", "tel", auto="tel"),
-                  field("student_names", "Student first name(s)"),
-                  field("grad_year", "Student graduation year", options=GRAD_YEARS),
-                  field("message", "How can we help?", full=True, rows=5)]
-        title, sub = "Send us a message", "Questions about coaching, the course or workshops? We’ll reply by email."
-        btn, success = "Send message", "Thank you. A member of our team will reply soon."
-    sms = ""
-    if kind == "contact":
-        sms = ('<div class="full consent"><label><input type="checkbox" name="sms_service" value="yes"> I agree to receive non-marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding appointments, scheduling, advising services and other communications related to services I have requested. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</label></div>'
-               '<div class="full consent"><label><input type="checkbox" name="sms_marketing" value="yes"> I agree to receive marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding educational resources, events, programs, services and promotions. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</label></div>'
-               f'<p class="full consent" style="margin:0">SMS consent is optional and is not a condition of purchasing or receiving services. See our <a href="{link("/privacy-policy/", ctx["root"])}">Privacy Policy</a> and <a href="{link("/terms-of-service/", ctx["root"])}">Terms of Service</a>.</p>')
+    """The site's single lead form. Any {{FORM:...}} token renders it; the argument is ignored."""
+    fields = [field("first_name", "First name", required=True, auto="given-name"),
+              field("last_name", "Last name", required=True, auto="family-name"),
+              field("email", "Email", "email", True, auto="email"),
+              field("phone", "Phone", "tel", auto="tel"),
+              field("student_names", "Student first name(s)"),
+              field("grad_year", "Student graduation year", options=GRAD_YEARS),
+              field("message", "How can we help?", full=True, rows=5)]
+    title, sub = "Send us a message", "Questions about coaching, the course or workshops? We’ll reply by email."
+    btn, success = "Send message", "Thank you. A member of our team will reply soon."
+    sms = ('<div class="full consent"><label><input type="checkbox" name="sms_service" value="yes"> I agree to receive non-marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding appointments, scheduling, advising services and other communications related to services I have requested. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</label></div>'
+           '<div class="full consent"><label><input type="checkbox" name="sms_marketing" value="yes"> I agree to receive marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding educational resources, events, programs, services and promotions. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</label></div>'
+           f'<p class="full consent" style="margin:0">SMS consent is optional and is not a condition of purchasing or receiving services. See our <a href="{link("/privacy-policy/", ctx["root"])}">Privacy Policy</a> and <a href="{link("/terms-of-service/", ctx["root"])}">Terms of Service</a>.</p>')
     body = "".join(fields)
-    endpoint = FORM_ENDPOINTS.get(kind, "")
-    ep_attr = f' data-endpoint="{e(endpoint)}"' if endpoint else ""
-    hidden = (f'<input type="hidden" name="form_name" value="{e(FORM_NAMES[kind])}">'
+    ep_attr = f' data-endpoint="{e(FORM_ENDPOINT)}"' if FORM_ENDPOINT else ""
+    hidden = ('<input type="hidden" name="form_name" value="Website contact">'
               f'<input type="hidden" name="page_path" value="{e(ctx["page"]["path"])}">')
-    html_out = (f'<form class="form-panel" data-pf-form="{kind}" data-success="{e(success)}"{ep_attr} novalidate>'
+    html_out = (f'<form class="form-panel" data-pf-form="contact" data-success="{e(success)}"{ep_attr} novalidate>'
                 f'{hidden}<h3>{title}</h3><p>{sub}</p><div class="form-grid">{body}'
                 f'<div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>'
                 f'{sms}<p class="full consent" style="margin:0">{CONSENT}</p>'
                 f'<div class="full"><button class="btn btn-block" type="submit">{btn}</button></div></div>'
                 f'<div class="form-status" role="status" aria-live="polite"></div></form>')
-    if pick is not None:
-        title = GUIDES[pick][0]
-        html_out = html_out.replace(f'<option value="{e(title)}">', f'<option value="{e(title)}" selected>')
-    return html_out.replace("{FORMID}", kind)
+    _FORM_COUNT[0] += 1
+    return html_out.replace("{FORMID}", f"lead{_FORM_COUNT[0]}")
 
 
 CTA_COPY = {
@@ -788,16 +755,63 @@ def in_body(img, body):
     return bool(re.search(r'<img [^>]*src="[^"]*/' + re.escape(stem) + r'(?:-\d+x\d+)?\.' + re.escape(ext) + '"', body))
 
 
+# Author box on blog posts. Bios are the About page text. The old site showed no visible author,
+# so bylines that are not team members (an agency login, a former writer) show the team instead.
+AUTHORS = {
+    "Susan Cornish": dict(img="2025/04/image2.png", role="Pathfinders team", page="/susan-cornish/",
+                          bio="With over 19 years in corporate America and 15+ years as an entrepreneur, Sue brings real-world insight to every family she guides. She’s passionate about helping young people step into the world confident and equipped for their chosen path."),
+    "Aaron Greene": dict(img="2025/04/image3.png", role="Founder &amp; Lead Advisor", page="/about/",
+                         bio="With 16 years in college planning and an engineering mindset, Aaron brings a rigorous, people-first approach to connecting students and families with real opportunities."),
+    "Aly": dict(name="Aly Foster", img="2025/04/image4.png", role="Pathfinders team", page="/aly-foster/",
+                bio="With a decade of experience guiding families, Aly holds a degree in business administration and knows how to help parents and students make confident, personalized decisions along the way."),
+}
+TEAM_AUTHOR = dict(name="The Pathfinders Advisors team", img="2025/01/Pathfinders_stack_RGB.png", role="Pathfinders College &amp; Career Advisors",
+                   page="/about/", bio="Education investment advisors helping families across the United States plan the right career, college and funding path since 2009.")
+
+
+def author_box(x, root):
+    a = AUTHORS.get(x.get("author") or "")
+    a = dict(a, name=a.get("name") or x["author"]) if a else TEAM_AUTHOR
+    logo = " author-logo" if a is TEAM_AUTHOR else ""
+    return (f'<aside class="author-box" aria-label="About the author"><div class="author-photo{logo}"><img src="{WP}{a["img"]}" alt="{e(re.sub("&amp;", "&", a["name"]))}" width="120" height="120" loading="lazy"></div>'
+            f'<div><span class="eyebrow">About the author</span><h2>{a["name"]}</h2><p class="author-role">{a["role"]}</p><p>{a["bio"]}</p>'
+            f'<a class="text-link" href="{link(a["page"], root)}">{"View full profile" if a["page"] != "/about/" else "About Pathfinders"}</a></div></aside>')
+
+
+def post_cta(root):
+    return (f'<aside class="post-cta" aria-label="Talk to an advisor"><div class="post-cta-icon" aria-hidden="true">{icon("arrow")}</div><div>'
+            '<h3>Want help with this for your family?</h3><p>Talk to a Pathfinders advisor. The strategy call is free and there is no commitment.</p>'
+            f'<div class="btn-row"><a class="btn" href="{root}contact-us/#book">Book a free strategy call {icon("arrow")}</a>'
+            '<a class="btn btn-outline" href="#post-form">Send us a message</a></div></div></aside>')
+
+
+def with_ctas(body, root):
+    """Two call-to-action cards inside the article: before the 3rd and the 6th h2, or after the
+    4th paragraph when a post has fewer than three h2 headings."""
+    parts = body.split("<h2")
+    if len(parts) - 1 >= 3:
+        spots = [3] + ([6] if len(parts) - 1 >= 7 else [])
+        return parts[0] + "".join(("" if i not in spots else post_cta(root)) + "<h2" + part for i, part in enumerate(parts[1:], 1))
+    paras = body.split("</p>")
+    if len(paras) > 6:
+        paras[3] = paras[3] + "</p>" + post_cta(root)
+        return "</p>".join(paras[:3]) + "</p>" + paras[3] + "</p>".join([""] + paras[4:])
+    return body
+
+
 def post_body(x, root):
     cats = x.get("categories") or []
     cat_links = " ".join(f'<a class="tag" href="{link("/category/" + c["slug"] + "/", root)}">{e(c["name"])}</a>' for c in cats)
     d = dt.date.fromisoformat(x["date"])
-    who = f' &middot; By {e(x["author"])}' if x.get("author") else ""
+    known = AUTHORS.get(x.get("author") or "")
+    who = f' &middot; By {(known.get("name") or x["author"]) if known else TEAM_AUTHOR["name"]}'
     body, toc = add_heading_ids(local_links(fill_alts(x["body"]), root))
     toc_html = ""
     if len(toc) >= 3:
-        toc_html = ('<nav class="post-toc" aria-label="Table of contents"><h2>Table of Contents</h2><ol>'
+        toc_html = ('<nav class="post-toc" aria-label="On this page"><h2>On this page</h2><ol>'
                     + "".join(f'<li><a href="#{a}">{t}</a></li>' for a, t in toc) + "</ol></nav>")
+    side_cta = (f'<div class="post-side-cta"><h2>Talk to an advisor</h2><p>Get a clear next step for your student on a free strategy call.</p>'
+                f'<a class="btn btn-block" href="{root}contact-us/#book">Book a free call</a></div>')
     img = x.get("og") or ""
     hero_img = ""
     photo = PHOTOS["posts"].get(x["slug"])
@@ -822,8 +836,10 @@ def post_body(x, root):
             f'<nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{root}">Home</a></li><li><a href="{root}resources/">Knowledge Base</a></li><li aria-current="page">{e(x["title"])}</li></ol></nav>'
             f'<div class="post-cats">{cat_links}</div><h1>{e(title)}</h1>'
             f'<p class="post-byline"><time datetime="{x["date"]}">{fmt_date(d)}</time>{who}</p></div></section>'
-            f'<article class="section post"><div class="container container-narrow">{hero_img}{toc_html}'
-            f'<div class="prose post-body">{body}{empty}</div>{tags_html}</div></article>'
+            f'<div class="section post"><div class="container post-layout">'
+            f'<aside class="post-left">{toc_html}{side_cta}</aside>'
+            f'<article class="post-main">{hero_img}<div class="prose post-body">{with_ctas(body, root)}{empty}</div>{tags_html}{author_box(x, root)}</article>'
+            f'<aside class="post-right" id="post-form" aria-label="Contact form">{{{{FORM:contact}}}}</aside></div></div>'
             f'<section class="section bg-cream"><div class="container"><div class="section-head reveal"><span class="eyebrow">Keep reading</span><h2>Related articles</h2></div>'
             f'<div class="grid-3 cards-wrap">{rel}</div></div></section>'
             "{{CTA}}")

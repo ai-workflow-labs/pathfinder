@@ -1,17 +1,214 @@
 {
   "redirects": [
-    { "source": "/sitemap.xml", "destination": "/sitemap_index.xml", "permanent": true },
-    { "source": "/checkout/", "destination": "/cart/", "permanent": false },
-    { "source": "/checkout", "destination": "/cart/", "permanent": false },
-    { "source": "/homepage-v2/", "destination": "/", "permanent": true },
-    { "source": "/homepage-v2", "destination": "/", "permanent": true }
+    {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap_index.xml",
+      "permanent": true
+    },
+    {
+      "source": "/checkout/",
+      "destination": "/cart/",
+      "permanent": false
+    },
+    {
+      "source": "/checkout",
+      "destination": "/cart/",
+      "permanent": false
+    },
+    {
+      "source": "/homepage-v2/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/homepage-v2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "permanent": true
+    },
+    {
+      "source": "/summer-camp-scholarship-2",
+      "destination": "/summer-camp-scholarship/",
+      "permanent": true
+    },
+    {
+      "source": "/summer-camp-scholarship-2/",
+      "destination": "/summer-camp-scholarship/",
+      "permanent": true
+    },
+    {
+      "source": "/effective-test-prep-for-the-act-sat-2",
+      "destination": "/effective-test-prep-for-the-act-sat/",
+      "permanent": true
+    },
+    {
+      "source": "/effective-test-prep-for-the-act-sat-2/",
+      "destination": "/effective-test-prep-for-the-act-sat/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog-page/",
+      "permanent": true
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog-page/",
+      "permanent": true
+    },
+    {
+      "source": "/should-your-graduating-senior-take-a-gap-year",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/should-your-graduating-senior-take-a-gap-year/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/college-and-career-talk",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/college-and-career-talk/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aaron-greenes-thoughts-regarding-covid-19",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/aaron-greenes-thoughts-regarding-covid-19/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/meet-college-liftoffs-newest-advisors",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/meet-college-liftoffs-newest-advisors/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-test",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/contact-test/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-ghostbusters/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/workplace-ghostbusters",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/building-a-standout-resume/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/building-a-standout-resume",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-obsolete/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-obsolete",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-planners/florida",
+      "destination": "/financial-planners/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-planners/florida/",
+      "destination": "/financial-planners/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-planners/california/",
+      "destination": "/financial-planners/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-planners/california",
+      "destination": "/financial-planners/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-planners/texas",
+      "destination": "/financial-planners/",
+      "permanent": true
+    },
+    {
+      "source": "/financial-planners/texas/",
+      "destination": "/financial-planners/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/feed/", "destination": "/feed.xml" },
-    { "source": "/feed", "destination": "/feed.xml" }
+    {
+      "source": "/feed/",
+      "destination": "/feed.xml"
+    },
+    {
+      "source": "/feed",
+      "destination": "/feed.xml"
+    }
   ],
   "headers": [
-    { "source": "/(feed|feed/|feed\\.xml)", "headers": [{ "key": "Content-Type", "value": "application/rss+xml; charset=UTF-8" }] },
-    { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
+    {
+      "source": "/(feed|feed/|feed\\.xml)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/rss+xml; charset=UTF-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   ]
 }
