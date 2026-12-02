@@ -79,7 +79,7 @@ export function PostPageView({ x, root, pagePath }: { x: PostPage; root: string;
               {tags.map((t) => <li key={t}>{tagPaths.has(t) ? <a href={link(tagPaths.get(t)!, root)}>{t}</a> : t}</li>)}</ul></div>) : null}
           <AuthorBox post={x} root={root} />
         </article>
-        <aside className="post-right" id="post-form" aria-label="Contact form"><LeadForm root={root} pagePath={pagePath} /></aside>
+        <aside className="post-right" id="post-form" aria-label="Contact form"><LeadForm /></aside>
       </div></div>
       <section className="section bg-cream"><div className="container"><div className="section-head reveal"><span className="eyebrow">Keep reading</span><h2>Related articles</h2></div>
         <CardGrid items={related(x)} root={root} searchable={false} /></div></section>

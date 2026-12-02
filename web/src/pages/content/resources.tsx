@@ -86,7 +86,7 @@ export default function ResourcesPage({ root, page }: ContentProps) {
             <p className="lead" style={{ marginBottom: "28px" }}>Our two most-requested guides, free for every family.</p>
             <Guides arg="" />
           </div>
-          <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
+          <div className="reveal"><LeadForm /></div>
         </div>
       </section>
       <CtaBand root={root} kind="" />

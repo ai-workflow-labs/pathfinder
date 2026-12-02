@@ -22,15 +22,15 @@ export type Page = {
   cat?: { slug: string; name: string; path: string; description?: string; kind?: string; posts?: string[] };
 };
 type Constants = {
-  SITE: string; WP: string; BOOK_URL: string; WORKSHOP_URL: string; VIDEO_URL: string; LOGO: string; LOGO_300: string;
-  LOGO_600: string; LOGO_STACK: string; ORG_NAME: string; SOCIAL: Record<string, string>; SOCIAL_ICONS: Record<string, string>;
+  SITE: string; WP: string; BOOK_URL: string; WORKSHOP_URL: string; VIDEO_URL: string; LOGO: string;
+  LOGO_STACK: string; ORG_NAME: string; SOCIAL: Record<string, string>; SOCIAL_ICONS: Record<string, string>;
   ICONS: Record<string, string>; ROUTE_SVG: string; TRACKING_HEAD: string; TRACKING_BODY: string;
   NAV: [string, string, string][]; GOOGLE_REVIEWS: [string, string][]; QUOTES: Record<string, { name: string; meta: string; text: string }>;
   WORKSHOPS: [string, string, string][]; CATEGORIES: string[]; PLANNER_ARTICLES: string[];
   GUIDES: [string, string, string][]; FAQS: [string, string[]][]; FP_FAQS: [string, string[]][];
   AUTHORS: Record<string, { name?: string; img: string; role: string; page: string; bio: string }>;
   TEAM_AUTHOR: { name: string; img: string; role: string; page: string; bio: string };
-  CTA_COPY: Record<string, [string, string, string]>; CTA_BUTTON: Record<string, string>; CONSENT: string;
+  CTA_COPY: Record<string, [string, string, string]>; CTA_BUTTON: Record<string, string>;
   ARTICLE_KEYWORDS: Record<string, string[]>; PAGES: Page[];
 };
 

@@ -298,7 +298,7 @@ export default function HomePage({ root, page }: ContentProps) {
             </p>
             <Guides arg="noimage" />
           </div>
-          <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
+          <div className="reveal"><LeadForm /></div>
         </div>
       </section>
       <section className="section" id="faq">

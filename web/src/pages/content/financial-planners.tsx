@@ -182,7 +182,7 @@ export default function FinancialPlannersPage({ root, page }: ContentProps) {
               <li>Also a fit for CPA firms with advisory services and estate planning attorneys</li>
             </ul>
           </div>
-          <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
+          <div className="reveal"><LeadForm /></div>
         </div>
       </section>
       <section className="section" id="articles">

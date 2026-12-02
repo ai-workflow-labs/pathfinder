@@ -113,7 +113,7 @@ export default function EducatorsPage({ root, page }: ContentProps) {
               <li>Free monthly workshops on careers, admissions and financial aid</li>
             </ul>
           </div>
-          <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
+          <div className="reveal"><LeadForm /></div>
         </div>
       </section>
       <CtaBand root={root} kind="educators" />

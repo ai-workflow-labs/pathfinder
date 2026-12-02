@@ -469,24 +469,8 @@ strong, b { font-weight: 600; }
 .form-panel { background: #fff; border-radius: var(--radius-lg); padding: clamp(24px, 4vw, 40px); box-shadow: var(--shadow); border: 1px solid var(--line); color: var(--ink); }
 .form-panel h3 { margin-bottom: 6px; }
 .form-panel > p { color: var(--muted); }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.form-grid .full { grid-column: 1 / -1; }
-@media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
-.field input, .field select, .field textarea {
-  width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
-  font: inherit; font-size: 1rem; color: var(--ink); background: #fff; transition: border-color .2s ease, box-shadow .2s ease;
-}
-.field textarea { min-height: 96px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: 1; }
-.field select:has(option[value=""]:checked) { color: var(--muted); }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 4px rgba(0, 61, 81, .12); }
-.field input[aria-invalid="true"], .field select[aria-invalid="true"] { border-color: #B42318; }
-.consent { font-size: .86rem; color: var(--muted); line-height: 1.5; }
-.consent label { display: flex; gap: 10px; align-items: flex-start; font-family: var(--font-body); font-weight: 400; color: var(--muted); font-size: .86rem; }
-.consent input { width: 18px; height: 18px; min-height: 0; margin-top: 2px; flex: none; accent-color: var(--navy); }
-.form-status { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--teal-50); color: var(--navy); font-size: .95rem; display: none; }
-.form-status.is-visible { display: block; }
-.hp { position: absolute; left: -9999px; }
+.crm-panel .crm-frame { margin: 8px -8px 0; }
+.crm-panel iframe { display: block; width: 100%; min-height: 400px; background: transparent; }
 
 /* ---------- FAQ ---------- */
 .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 80px); align-items: start; }
@@ -811,12 +795,8 @@ strong, b { font-weight: 600; }
 .post-left, .post-right { position: sticky; top: 100px; align-self: start; }
 .post-right { max-height: calc(100vh - 116px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; border-radius: var(--radius-lg); }
 .post-right .form-panel { padding: 24px 22px; box-shadow: var(--shadow-sm); }
-.post-right .form-grid { grid-template-columns: 1fr; gap: 10px; }
 .post-right .form-panel h3 { font-size: 1.25rem; }
 .post-right .form-panel > p { font-size: .9rem; margin-bottom: 14px; }
-.post-right .field input, .post-right .field select, .post-right .field textarea { padding: 9px 12px; min-height: 0; font-size: .95rem; }
-.post-right textarea { height: 76px; }
-.post-right .consent, .post-right .consent label { font-size: .74rem; line-height: 1.45; }
 .post-toc { border-left: 2px solid var(--line); padding: 2px 0 2px 16px; margin-bottom: 28px; }
 .post-toc h2 { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); margin-bottom: 12px; }
 .post-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -877,11 +857,6 @@ strong, b { font-weight: 600; }
 /* Footer: social icons left, tagline right, one row */
 .footer-social-row { grid-column: 1 / -1; margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
 @media (max-width: 640px) { .footer-social-row { flex-direction: column; align-items: flex-start; } .footer-line { text-align: left; } }
-
-/* Lead form: SMS consents show two lines until "Read more" */
-.consent-sms .consent-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.consent-sms.is-open .consent-text { display: block; -webkit-line-clamp: unset; overflow: visible; }
-.consent-more { margin: 2px 0 0 28px; font-size: .8rem; }
 
 /* Home reviews: slow right-to-left strip, pauses on hover, focus or the button */
 .marquee { position: relative; margin-top: clamp(24px, 4vw, 40px); }

@@ -1,65 +1,27 @@
-// Building blocks used inside pages: the lead form, post cards, call-to-action bands and the author box.
+// Building blocks used inside pages: the contact form (client CRM embed), post cards, call-to-action bands and the author box.
 // Ported from r_form(), post_card(), r_cta(), post_cta() and author_box() in build.py.
 import { C, PHOTOS, POSTS, PostPage, PostSummary } from "../data.js";
 import { fmtDate, link, unescapeHtml } from "../html.js";
-import { Icon, NOW, Route } from "./site.js";
+import { Icon, Route } from "./site.js";
 
-const year = NOW.getUTCFullYear();
-const GRAD_YEARS = [...Array.from({ length: 6 }, (_, i) => String(year + i)), "Other / not sure"];
-
-type FieldProps = { id: string; name: string; label: string; type?: string; required?: boolean; full?: boolean; auto?: string; options?: string[]; rows?: number; ph?: string };
-/** A form field. The label text shows as the placeholder (a shorter form); the label itself stays
- *  in the markup, visually hidden, so screen readers and autofill still name the field. */
-function Field({ id, name, label, type = "text", required, full, auto, options, rows, ph }: FieldProps) {
-  const fid = `f-${name}-${id}`;
-  const shown = ph ?? (required ? `${label} *` : label);
-  const control = options ? (
-    <select id={fid} name={name} required={required}><option value="">{shown}</option>{options.map((o) => <option key={o} value={o}>{o}</option>)}</select>
-  ) : rows ? (
-    <textarea id={fid} name={name} rows={rows} autoComplete={auto} placeholder={shown} required={required}></textarea>
-  ) : (
-    <input id={fid} name={name} type={type} autoComplete={auto} placeholder={shown} required={required} />
-  );
+/** The client's contact form, built and stored in their CRM (InsiderHub, "PF Website Contact / Enquiry").
+ *  It is the same form as on the old contact page, so every lead lands in the CRM with its email and
+ *  SMS consents. The CRM's embed script sizes the iframe to the form's height. One form per page. */
+const CRM_FORM_ID = "6sSRbOWGGlZ1oG7xRyPJ";
+export function LeadForm() {
   return (
-    <div className={full ? "field full" : "field"}>
-      <label className="sr-only" htmlFor={fid}>{label}{required ? " (required)" : null}</label>{control}
-    </div>
-  );
-}
-
-const SMS = [
-  ["sms_service", "sms1", "I agree to receive non-marketing text messages from Pathfinders College & Career Advisors LLC regarding appointments, scheduling, advising services and other communications related to services I have requested. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out."],
-  ["sms_marketing", "sms2", "I agree to receive marketing text messages from Pathfinders College & Career Advisors LLC regarding educational resources, events, programs, services and promotions. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out."],
-];
-
-let formCount = 0;
-/** The site's single lead form. Every page uses this one; ids are unique per page build. */
-export function LeadForm({ root, pagePath }: { root: string; pagePath: string }) {
-  const id = `lead${++formCount}`;
-  return (
-    <form className="form-panel" data-pf-form="contact" data-success="Thank you. A member of our team will reply soon." noValidate>
-      <input type="hidden" name="form_name" value="Website contact" />
-      <input type="hidden" name="page_path" value={pagePath} />
+    <div className="form-panel crm-panel">
       <h3>Send us a message</h3><p>Questions about coaching, the course or workshops? We’ll reply by email.</p>
-      <div className="form-grid">
-        <Field id={id} name="full_name" label="Full name" required full auto="name" />
-        <Field id={id} name="email" label="Email" type="email" required auto="email" />
-        <Field id={id} name="phone" label="Phone" type="tel" required auto="tel" />
-        <Field id={id} name="student_name" label="Student name" />
-        <Field id={id} name="grad_year" label="Student graduation year" ph="Graduation year" options={GRAD_YEARS} />
-        <Field id={id} name="message" label="How can we help?" full rows={3} ph="How can we help? Tell us about your student." />
-        <div className="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
-        {SMS.map(([name, n, text]) => (
-          <div key={name} className="full consent consent-sms">
-            <label><input type="checkbox" name={name} value="yes" /> <span className="consent-text" id={`${id}-${n}`}>{text}</span></label>
-            <button type="button" className="read-more consent-more" aria-expanded="false" aria-controls={`${id}-${n}`}>Read more</button>
-          </div>))}
-        <p className="full consent" style={{ margin: 0 }}>SMS consent is optional and is not a condition of purchasing or receiving services. See our <a href={link("/privacy-policy/", root)}>Privacy Policy</a> and <a href={link("/terms-of-service/", root)}>Terms of Service</a>.</p>
-        <p className="full consent" style={{ margin: 0 }} dangerouslySetInnerHTML={{ __html: C.CONSENT }} />
-        <div className="full"><button className="btn btn-block" type="submit">Send message</button></div>
+      <div className="crm-frame">
+        <iframe src={`https://link.insiderhub.co/widget/form/${CRM_FORM_ID}`} id={`inline-${CRM_FORM_ID}`} title="Contact form"
+          style={{ width: "100%", height: "1400px", border: "none", borderRadius: "8px" }}
+          data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated"
+          data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value=""
+          data-form-name="PF · Website Contact / Enquiry" data-height="1280" data-layout-iframe-id={`inline-${CRM_FORM_ID}`}
+          data-form-id={CRM_FORM_ID} data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>
       </div>
-      <div className="form-status" role="status" aria-live="polite"></div>
-    </form>
+      <script src="https://link.insiderhub.co/js/form_embed.js" defer></script>
+    </div>
   );
 }
 

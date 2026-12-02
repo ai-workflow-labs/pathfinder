@@ -51,7 +51,7 @@ function Header({ page, root }: { page: Page; root: string }) {
   return (
     <header className="site-header"><div className="container header-inner">
       <a className="brand" href={root} aria-label="Pathfinders Advisors home">
-        <img src={C.LOGO_300} srcSet={`${C.LOGO_300} 300w, ${C.LOGO_600} 600w`} sizes="200px" width="300" height="63" alt="Pathfinders College & Career Advisors" /></a>
+        <img src={`${root}assets/img/logo/pathfinders-horizontal-200.png`} srcSet={`${root}assets/img/logo/pathfinders-horizontal-200.png 200w, ${root}assets/img/logo/pathfinders-horizontal-400.png 400w, ${root}assets/img/logo/pathfinders-horizontal-600.png 600w, ${root}assets/img/logo/pathfinders-horizontal.png 934w`} sizes="(max-width: 1240px) 176px, 200px" width="200" height="42" alt="Pathfinders College & Career Advisors" /></a>
       <nav className="main-nav" id="main-nav" aria-label="Main">
         <button className="nav-close" type="button" aria-label="Close menu"><Icon name="close" /></button>
         <ul>
@@ -73,7 +73,7 @@ const socialName = (k: string) => (k === "youtube" ? "YouTube" : k[0].toUpperCas
 function Footer({ root }: { root: string }) {
   return (
     <footer className="site-footer"><div className="container"><div className="footer-grid">
-      <div className="footer-brand"><img src={C.LOGO_600} width="600" height="126" alt="Pathfinders College & Career Advisors" loading="lazy" />
+      <div className="footer-brand"><img src={`${root}assets/img/logo/pathfinders-horizontal-400.png`} srcSet={`${root}assets/img/logo/pathfinders-horizontal-200.png 200w, ${root}assets/img/logo/pathfinders-horizontal-400.png 400w, ${root}assets/img/logo/pathfinders-horizontal-600.png 600w, ${root}assets/img/logo/pathfinders-horizontal.png 934w`} sizes="210px" width="210" height="44" alt="Pathfinders College & Career Advisors" loading="lazy" />
         <p className="tagline">Career First. College Second.</p>
         <p>Education investment advisors helping families across the United States plan the right career, college and funding path since 2009.</p>
         <p>Join the Career First College Second movement.</p></div>

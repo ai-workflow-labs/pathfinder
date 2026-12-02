@@ -185,16 +185,6 @@
     card.appendChild(btn);
   });
 
-  /* SMS consent text: two lines until "Read more" */
-  document.querySelectorAll(".consent-more").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var box = btn.closest(".consent-sms");
-      var open = box.classList.toggle("is-open");
-      btn.textContent = open ? "Read less" : "Read more";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-  });
-
   /* Review strip: pause / play */
   document.querySelectorAll("[data-marquee]").forEach(function (m) {
     var t = m.querySelector(".marquee-toggle");
@@ -203,42 +193,6 @@
       var paused = m.classList.toggle("is-paused");
       t.textContent = paused ? "Play reviews" : "Pause reviews";
       t.setAttribute("aria-pressed", paused ? "true" : "false");
-    });
-  });
-
-  /* Forms: validate, then hand off. Set data-endpoint on a form to post it to your CRM. */
-  document.querySelectorAll("form[data-pf-form]").forEach(function (form) {
-    var status = form.querySelector(".form-status");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var ok = true;
-      form.querySelectorAll("[required]").forEach(function (f) {
-        var valid = f.type === "checkbox" ? f.checked : f.value.trim() !== "" && (f.type !== "email" || /.+@.+\..+/.test(f.value));
-        f.setAttribute("aria-invalid", valid ? "false" : "true");
-        if (!valid && ok) { f.focus(); ok = false; }
-      });
-      if (!ok) {
-        if (status) { status.textContent = "Please complete the highlighted fields."; status.classList.add("is-visible"); }
-        return;
-      }
-      var hp = form.querySelector(".hp input");
-      if (hp && hp.value) return;
-      var endpoint = form.getAttribute("data-endpoint");
-      var submit = form.querySelector("button[type=submit]");
-      var done = function (msg, clear) {
-        if (status) { status.textContent = msg; status.classList.add("is-visible"); }
-        if (submit) submit.disabled = false;
-        if (clear) form.querySelectorAll("input:not([type=checkbox]):not([type=hidden]), textarea, select").forEach(function (f) { if (!f.closest(".hp")) f.value = ""; });
-      };
-      if (endpoint) {
-        if (submit) submit.disabled = true;
-        if (status) { status.textContent = "Sending..."; status.classList.add("is-visible"); }
-        fetch(endpoint, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } })
-          .then(function (r) { r.ok ? done(form.getAttribute("data-success"), true) : done("Something went wrong. Please try again or book a call.", false); })
-          .catch(function () { done("Something went wrong. Please try again or book a call.", false); });
-      } else {
-        done(form.getAttribute("data-success") + " (Review build: this form is not connected yet.)", true);
-      }
     });
   });
 

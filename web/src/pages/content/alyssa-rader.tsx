@@ -48,7 +48,7 @@ export default function AlyssaRaderPage({ root, page }: ContentProps) {
       </section>
       <section className="section bg-cream" id="contact_form">
         <div className="container split split-wide" style={{ alignItems: "start" }}>
-          <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
+          <div className="reveal"><LeadForm /></div>
           <div className="contact-aside">
             <div className="card qr-card reveal">
               <img src={`${C.WP}2026/10/pf-advising-session-qr.png`} alt="QR code to book a Pathfinders advising session" width="120" height="120" loading="lazy" />

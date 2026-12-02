@@ -8,7 +8,7 @@ const S = C.SITE;
 const org = (): Node => ({
   "@type": "Organization", "@id": S + "/#organization", name: C.ORG_NAME,
   alternateName: ["Pathfinders Advisors", "Pathfinders", "College Liftoff"], url: S + "/",
-  logo: { "@type": "ImageObject", "@id": S + "/#logo", url: C.LOGO, width: 1522, height: 320, caption: "Pathfinders Advisors" },
+  logo: { "@type": "ImageObject", "@id": S + "/#logo", url: C.LOGO, width: 934, height: 196, caption: "Pathfinders Advisors" },
   image: { "@id": S + "/#logo" },
   description: "Education Investment Advisors. We help planning-oriented families make smarter education investments by discovering the right career before choosing the right educational pathway.",
   slogan: "Career First. College Second.", foundingDate: "2009",

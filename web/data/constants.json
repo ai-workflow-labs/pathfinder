@@ -5,8 +5,6 @@
  "WORKSHOP_URL": "https://workshop.pathfindersadvisors.com/",
  "VIDEO_URL": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/10/College-Planning-for-Families.mp4",
  "LOGO": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_hor_RGB.png",
- "LOGO_300": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_hor_RGB-300x63.png",
- "LOGO_600": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_hor_RGB-600x126.png",
  "LOGO_STACK": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_stack_RGB.png",
  "ORG_NAME": "Pathfinders College & Career Advisors",
  "SOCIAL": {
@@ -325,7 +323,6 @@
  "CTA_BUTTON": {
   "educators": "Schedule time with an expert to learn how we can support your school"
  },
- "CONSENT": "By submitting this form, I agree to receive email communications from Pathfinders College &amp; Career Advisors related to my inquiry.",
  "ARTICLE_KEYWORDS": {
   "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope": [
    "scholarships",
@@ -477,6 +474,12 @@
    "FAFSA",
    "scholarships",
    "financial aid",
+   "college costs"
+  ],
+  "true-cost-of-a-college-degree": [
+   "careers",
+   "community college",
+   "financial advisors",
    "college costs"
   ]
  },
@@ -827,6 +830,19 @@
    "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_stack_RGB.png",
    "name": "College & Career Planning in Denver, CO",
    "city_slug": "/college-career-planning-denver-co/"
+  },
+  {
+   "src": "post",
+   "out": "true-cost-of-a-college-degree/index.html",
+   "path": "/true-cost-of-a-college-degree/",
+   "nav": "resources",
+   "title": "The Cheapest First Two Years of College May Cost More Than You Think | Pathfinders Advisors",
+   "desc": "Starting at community college sounds like a smart savings strategy - but new STEM research shows time-to-degree can erase those savings. Here's what to consider.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/08/college-savings-family.jpg",
+   "name": "The Cheapest First Two Years of College May Not Lead to the Lowest Total Cost of a Degree",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "true-cost-of-a-college-degree"
   },
   {
    "src": "post",
@@ -2772,8 +2788,8 @@
      "what-to-do-if-youre-waitlisted-a-step-by-step-guide-for-parents",
      "virtual-college-interviews-tips-to-make-a-strong-impression-on-screen",
      "is-hiring-a-college-counselor-worth-it-a-parents-honest-guide",
-     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
+     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "understanding-the-css-profile-what-it-is-and-why-it-matters-for-college-aid"
     ],
     "kind": "Tag"
@@ -2824,6 +2840,7 @@
     "path": "/tag/college-choice/",
     "meta_title": "college choice - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
@@ -2897,6 +2914,7 @@
     "path": "/tag/college-planning/",
     "meta_title": "college planning - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
@@ -2923,8 +2941,8 @@
      "virtual-college-interviews-tips-to-make-a-strong-impression-on-screen",
      "is-hiring-a-college-counselor-worth-it-a-parents-honest-guide",
      "how-to-build-a-balanced-college-list-safety-match-and-reach-schools-explained",
-     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
+     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "top-15-college-interview-questions-and-how-to-answer-them",
      "understanding-the-css-profile-what-it-is-and-why-it-matters-for-college-aid",
      "college-chaos-or-course-correction-why-now-is-the-time-for-expert-guidance",
@@ -2968,8 +2986,8 @@
      "virtual-college-interviews-tips-to-make-a-strong-impression-on-screen",
      "is-hiring-a-college-counselor-worth-it-a-parents-honest-guide",
      "how-to-build-a-balanced-college-list-safety-match-and-reach-schools-explained",
-     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
+     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "top-15-college-interview-questions-and-how-to-answer-them",
      "junior-year-the-make-or-break-moment-for-college"
     ],
@@ -3081,6 +3099,7 @@
     "path": "/tag/college-strategy/",
     "meta_title": "college strategy - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
@@ -3099,8 +3118,8 @@
      "act-to-sat-score-conversion-chart-which-score-is-better-for-college-admissions",
      "early-decision-vs-early-action-a-parents-guide-to-whats-best-for-your-child",
      "how-to-build-a-balanced-college-list-safety-match-and-reach-schools-explained",
-     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
+     "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
      "top-15-college-interview-questions-and-how-to-answer-them",
      "college-application-guidance-for-parents",
      "college-chaos-or-course-correction-why-now-is-the-time-for-expert-guidance",
@@ -3155,6 +3174,7 @@
     "path": "/tag/college-tuition/",
     "meta_title": "College tuition - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
      "trump-accounts-vs-529-plans-what-families-saving-for-college-need-to-know",
@@ -3185,6 +3205,7 @@
     "path": "/tag/cost-of-college/",
     "meta_title": "cost of college - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
      "private-student-lending-nearly-doubles-at-sofi-what-does-that-mean-for-families-paying-for-college",
@@ -3314,6 +3335,7 @@
     "path": "/tag/financial-aid/",
     "meta_title": "Financial Aid - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
      "private-student-lending-nearly-doubles-at-sofi-what-does-that-mean-for-families-paying-for-college",
@@ -3464,6 +3486,7 @@
     "path": "/tag/high-school-parents/",
     "meta_title": "high school parents - Pathfinders Advisors",
     "posts": [
+     "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",

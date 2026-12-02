@@ -62,7 +62,7 @@ export default function ContactUsPage({ root, page }: ContentProps) {
             </div>
           </div>
           <div className="contact-aside">
-            <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
+            <div className="reveal"><LeadForm /></div>
             <div className="card reveal">
               <h3 style={{ fontSize: "1.05rem" }}>Follow us on social media</h3>
               <p className="muted" style={{ fontSize: ".98rem" }}>College and career tips, workshop dates and family stories.</p>
