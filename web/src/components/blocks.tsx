@@ -4,21 +4,29 @@ import { C, PHOTOS, POSTS, PostPage, PostSummary } from "../data.js";
 import { fmtDate, link, unescapeHtml } from "../html.js";
 import { Icon, Route } from "./site.js";
 
-/** The client's contact form, built and stored in their CRM (InsiderHub, "PF Website Contact / Enquiry").
- *  It is the same form as on the old contact page, so every lead lands in the CRM with its email and
- *  SMS consents. The CRM's embed script sizes the iframe to the form's height. One form per page. */
-const CRM_FORM_ID = "6sSRbOWGGlZ1oG7xRyPJ";
-export function LeadForm() {
+/** The client's forms, built and stored in their CRM (InsiderHub). The CRM's embed script sizes the
+ *  iframe to the form's height. One form per page.
+ *  - Default: "PF · Website Contact / Enquiry", the form on the old contact page, so every lead lands
+ *    in the CRM with its email and SMS consents.
+ *  - resource="...": "PF · Free Resource Download", the form the old guide pages use. The resource name
+ *    goes in the free_resource_requested parameter exactly as the old page sends it. */
+const CONTACT_FORM = { id: "6sSRbOWGGlZ1oG7xRyPJ", name: "PF · Website Contact / Enquiry", height: "1280" };
+const RESOURCE_FORM = { id: "rme9jmuE20A8CI8rQ37w", name: "PF · Free Resource Download", height: "" };
+export function LeadForm({ resource }: { resource?: string } = {}) {
+  const f = resource ? RESOURCE_FORM : CONTACT_FORM;
+  const src = `https://link.insiderhub.co/widget/form/${f.id}` + (resource ? `?free_resource_requested=${encodeURIComponent(resource).replace(/'/g, "%27")}` : "");
   return (
     <div className="form-panel crm-panel">
-      <h3>Send us a message</h3><p>Questions about coaching, the course or workshops? We’ll reply by email.</p>
+      {resource
+        ? <><h3>{resource.replace(/'/g, "’")}</h3><p>Enter your name and email to get instant access.</p></>
+        : <><h3>Send us a message</h3><p>Questions about coaching, the course or workshops? We’ll reply by email.</p></>}
       <div className="crm-frame">
-        <iframe src={`https://link.insiderhub.co/widget/form/${CRM_FORM_ID}`} id={`inline-${CRM_FORM_ID}`} title="Contact form"
-          style={{ width: "100%", height: "1400px", border: "none", borderRadius: "8px" }}
+        <iframe src={src} id={`inline-${f.id}`} title={resource ? f.name : "Contact form"}
+          style={{ width: "100%", height: resource ? "700px" : "1400px", border: "none", borderRadius: "8px" }}
           data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated"
           data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value=""
-          data-form-name="PF · Website Contact / Enquiry" data-height="1280" data-layout-iframe-id={`inline-${CRM_FORM_ID}`}
-          data-form-id={CRM_FORM_ID} data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>
+          data-form-name={f.name} data-height={f.height || undefined} data-layout-iframe-id={`inline-${f.id}`}
+          data-form-id={f.id} data-cookie-consent="true" data-cookie-consent-provider="auto"></iframe>
       </div>
       <script src="https://link.insiderhub.co/js/form_embed.js" defer></script>
     </div>

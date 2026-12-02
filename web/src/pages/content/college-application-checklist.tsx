@@ -34,7 +34,7 @@ export default function CollegeApplicationChecklistPage({ root, page }: ContentP
             <img className="guide-illustration" src={`${C.WP}2025/05/Congrats-1024x1024.png`} alt="College Application Checklist Congrats" width="1024" height="1024" loading="lazy" />
           </div>
           <div className="reveal" id="get-checklist">
-            <LeadForm />
+            <LeadForm resource={"College Application Timeline & Checklist"} />
             <p className="muted" style={{ fontSize: ".92rem", marginTop: "10px" }}>We respect your inbox. No spam—just helpful college prep tips.</p>
           </div>
         </div>
