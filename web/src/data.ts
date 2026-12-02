@@ -18,7 +18,7 @@ export type PostPage = {
 export type PostSummary = { title: string; slug: string; date: string; image: string; alt: string; topics: string[]; excerpt: string };
 export type Page = {
   src: string; out: string; path: string; nav: string; title: string; desc: string; og: string; name: string;
-  noindex?: boolean; canonical?: boolean | null; person?: [string, string]; post_slug?: string;
+  noindex?: boolean; canonical?: boolean | null; person?: [string, string]; post_slug?: string; city_slug?: string;
   cat?: { slug: string; name: string; path: string; description?: string; kind?: string; posts?: string[] };
 };
 type Constants = {
@@ -27,6 +27,7 @@ type Constants = {
   ICONS: Record<string, string>; ROUTE_SVG: string; TRACKING_HEAD: string; TRACKING_BODY: string;
   NAV: [string, string, string][]; GOOGLE_REVIEWS: [string, string][]; QUOTES: Record<string, { name: string; meta: string; text: string }>;
   WORKSHOPS: [string, string, string][]; CATEGORIES: string[]; PLANNER_ARTICLES: string[];
+  GUIDES: [string, string, string][]; FAQS: [string, string[]][]; FP_FAQS: [string, string[]][];
   AUTHORS: Record<string, { name?: string; img: string; role: string; page: string; bio: string }>;
   TEAM_AUTHOR: { name: string; img: string; role: string; page: string; bio: string };
   CTA_COPY: Record<string, [string, string, string]>; CTA_BUTTON: Record<string, string>; CONSENT: string;
@@ -46,6 +47,21 @@ for (const fix of data<{ fixes: { slug: string; remove: string }[] }>("content_f
 export const PHOTOS = data<{ posts: Record<string, { name: string; alt: string; title: string }> }>("photos.json");
 export const IMAGE_ALTS = data<{ alts: Record<string, string> }>("image_alts.json").alts;
 export const TAG_PAGES = data<{ slug: string; name: string; path: string; posts: string[] }[]>("tags.json");
+export const FAQ_PAGE = data<{ q: string; a: string[] }[]>("faq_page.json");
+export const TESTIMONIALS = data<{ name: string; meta?: string; text: string }[]>("testimonials.json");
+export const OLD_SITEMAP = data<{ path: string; text: string }[]>("old_sitemap.json");
+export const SITE_PAGES = data<{ path: string; title: string }[]>("site_pages.json");
+/** One item in a city page section: a card (title, text, more), a quote (text, by, where), a stat (value, label) or a FAQ (q, a). */
+export type CityItem = { title?: string; text?: string; more?: string[]; by?: string; where?: string; value?: string; label?: string; q?: string; a?: string };
+export type CitySection = {
+  kind: string; eyebrow?: string; heading: string; intro?: string[]; button?: string;
+  items?: CityItem[]; ready?: { heading: string; text: string; button?: string }; stats?: { value: string; label: string }[];
+};
+export type City = { slug: string; path: string; title: string; desc: string; og: string; h1: string; lead: string; hero_links?: string[]; sections: CitySection[] };
+export const LOCATIONS = data<{ hub: { path: string; title: string; desc: string; og: string; lines: [string, string][] }; cities: City[] }>("locations.json");
+export const LLMS = data<{ title: string; names: Record<string, string>; desc: Record<string, string>; page_order: string[]; lms_pages: string[]; lms_sections: Record<string, string[]> }>("llms.json");
+export const OLD_LASTMOD = data<{ urls: Record<string, { type?: string; lastmod?: string }> }>("old_lastmod.json").urls;
+export const POST_GUIDS = data<Record<string, string>>("post_guids.json");
 export const PAGES = C.PAGES;
 export const BUILT_PATHS = new Set(PAGES.filter((p) => p.src !== "404.html").map((p) => p.path));
 export const uploadExists = (rel: string) => existsSync(join(REPO_DIR, "wp-content", "uploads", rel));

@@ -22,14 +22,15 @@ const ROUTE_INNER = C.ROUTE_SVG.trim().replace(/^<div class="hero-route route-dr
 /** The drawn route line behind hero sections and CTA bands. */
 export const Route = () => <div className="hero-route route-draw" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ROUTE_INNER }} />;
 
-const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-/** Workshops still to come, with the weekday and date as written in their own time zone. */
-function upcomingWorkshops() {
+export const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** Workshops still to come, with their date parts as written in their own time zone (the ISO offset). */
+export function upcomingWorkshops() {
   return C.WORKSHOPS.filter(([, iso]) => Date.parse(iso) > NOW.getTime()).map(([title, iso, shown]) => {
-    const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
-    const day = DAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
-    return { title, iso, text: (root: string) => `Free virtual workshop: <strong>${esc(title)}</strong>, ${day} ${MON[m - 1]} ${d} at ${shown}. <a href="${root}workshops/">Reserve a seat</a>` };
+    const [, y, m, d, hh, mi, ss, offset] = iso.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})([+-]\d{2}:\d{2})$/)!.map((x, i) => (i && i < 7 ? Number(x) : x)) as [string, number, number, number, number, number, number, string];
+    const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+    const text = (root: string) => `Free virtual workshop: <strong>${esc(title)}</strong>, ${DAYS[weekday].slice(0, 3)} ${MONTHS[m - 1].slice(0, 3)} ${d} at ${shown}. <a href="${root}workshops/">Reserve a seat</a>`;
+    return { title, iso, shown, y, m, d, hh, mi, ss, offset, weekday, text };
   });
 }
 

@@ -1,28 +1,38 @@
 // Static build of the public site: React components rendered to HTML with renderToStaticMarkup.
-// Phase 1 covers blog posts, category and tag archives and the full blog list (/blog-page/).
-// The other pages are still built by build.py until they are ported (docs/node-react-build-plan.md).
+// Every page of the public site plus robots.txt, the sitemaps, llms.txt and the RSS feed
+// (docs/node-react-build-plan.md). The output matches build.py page for page.
 //   npm run build        review build (noindex, no tracking)
 //   npm run build:live   live build (indexable, tracking tags)
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
-import { C, LIVE, Page, PAGES, POST_PAGES, REPO_DIR, WEB_DIR } from "./data.js";
+import { C, LIVE, LOCATIONS, Page, PAGES, POST_PAGES, REPO_DIR, WEB_DIR } from "./data.js";
 import { localUploads, markRoe } from "./html.js";
 import { Document, TRACKING_BODY_MARK, TRACKING_HEAD_AFTER } from "./components/site.js";
 import { PostPageView } from "./pages/post.js";
 import { ListingPageView } from "./pages/listing.js";
+import { CityPageView } from "./pages/city.js";
+import { CONTENT } from "./pages/content/index.js";
+import { writeSiteFiles } from "./sitefiles.js";
 
 const OUT = join(WEB_DIR, "out");
 
 /** The page's own content (what goes inside <main>), with the trademark mark applied. */
-function mainFor(p: Page, root: string): string | null {
+function mainFor(p: Page, root: string): string {
   if (p.src === "post") {
     const x = POST_PAGES.find((y) => y.slug === p.post_slug);
     if (!x) throw new Error(`no post data for ${p.path}`);
     return markRoe(renderToStaticMarkup(<PostPageView x={x} root={root} pagePath={p.path} />));
   }
   if (p.src === "category") return markRoe(renderToStaticMarkup(<ListingPageView c={p.cat!} root={root} />));
-  return null; // not ported yet
+  if (p.src === "city") {
+    const c = LOCATIONS.cities.find((y) => y.path === p.city_slug);
+    if (!c) throw new Error(`no city data for ${p.path}`);
+    return markRoe(renderToStaticMarkup(<CityPageView c={c} root={root} />));
+  }
+  const Content = CONTENT[p.src];
+  if (!Content) throw new Error(`no React page for ${p.src} (${p.path})`);
+  return markRoe(renderToStaticMarkup(<Content root={root} page={p} />));
 }
 
 function render(p: Page, root: string, main: string) {
@@ -46,12 +56,13 @@ function build() {
     const depth = p.out.split("/").length - 1;
     const root = p.src === "404.html" ? "/" : depth ? "../".repeat(depth) : "./";
     const main = mainFor(p, root);
-    if (main === null) continue;
     const dest = join(OUT, p.out);
     mkdirSync(dirname(dest), { recursive: true });
     writeFileSync(dest, render(p, root, main), "utf-8");
     built++;
   }
+  writeFileSync(join(OUT, ".nojekyll"), "", "utf-8");
+  writeSiteFiles(OUT);
   console.log(`built ${built} pages into web/out (${LIVE ? "LIVE build" : "review build, noindex"})`);
 }
 
