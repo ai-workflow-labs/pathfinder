@@ -1,0 +1,22 @@
+{
+  "name": "pathfinders-web",
+  "private": true,
+  "type": "module",
+  "description": "Pathfinders Advisors public website: React components rendered to static HTML by a Node build script.",
+  "scripts": {
+    "build": "tsx src/build.tsx",
+    "build:live": "tsx src/build.tsx --live",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}
