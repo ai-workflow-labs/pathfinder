@@ -8,18 +8,21 @@ const year = NOW.getUTCFullYear();
 const GRAD_YEARS = [...Array.from({ length: 6 }, (_, i) => String(year + i)), "Other / not sure"];
 
 type FieldProps = { id: string; name: string; label: string; type?: string; required?: boolean; full?: boolean; auto?: string; options?: string[]; rows?: number; ph?: string };
+/** A form field. The label text shows as the placeholder (a shorter form); the label itself stays
+ *  in the markup, visually hidden, so screen readers and autofill still name the field. */
 function Field({ id, name, label, type = "text", required, full, auto, options, rows, ph }: FieldProps) {
   const fid = `f-${name}-${id}`;
+  const shown = ph ?? (required ? `${label} *` : label);
   const control = options ? (
-    <select id={fid} name={name} required={required}><option value="">Select one</option>{options.map((o) => <option key={o} value={o}>{o}</option>)}</select>
+    <select id={fid} name={name} required={required}><option value="">{shown}</option>{options.map((o) => <option key={o} value={o}>{o}</option>)}</select>
   ) : rows ? (
-    <textarea id={fid} name={name} rows={rows} autoComplete={auto} placeholder={ph} required={required}></textarea>
+    <textarea id={fid} name={name} rows={rows} autoComplete={auto} placeholder={shown} required={required}></textarea>
   ) : (
-    <input id={fid} name={name} type={type} autoComplete={auto} placeholder={ph} required={required} />
+    <input id={fid} name={name} type={type} autoComplete={auto} placeholder={shown} required={required} />
   );
   return (
     <div className={full ? "field full" : "field"}>
-      <label htmlFor={fid}>{label}{required ? " " : null}{required ? <span className="req" aria-hidden="true">*</span> : null}</label>{control}
+      <label className="sr-only" htmlFor={fid}>{label}{required ? " (required)" : null}</label>{control}
     </div>
   );
 }
@@ -39,12 +42,12 @@ export function LeadForm({ root, pagePath }: { root: string; pagePath: string })
       <input type="hidden" name="page_path" value={pagePath} />
       <h3>Send us a message</h3><p>Questions about coaching, the course or workshops? We’ll reply by email.</p>
       <div className="form-grid">
-        <Field id={id} name="full_name" label="Full name" required full auto="name" ph="Your full name" />
-        <Field id={id} name="email" label="Email" type="email" required auto="email" ph="you@example.com" />
-        <Field id={id} name="phone" label="Phone" type="tel" required auto="tel" ph="(555) 123-4567" />
-        <Field id={id} name="student_name" label="Student name" ph="Your student's name" />
-        <Field id={id} name="grad_year" label="Student graduation year" options={GRAD_YEARS} />
-        <Field id={id} name="message" label="How can we help?" full rows={4} ph="Tell us about your student and what you would like help with." />
+        <Field id={id} name="full_name" label="Full name" required full auto="name" />
+        <Field id={id} name="email" label="Email" type="email" required auto="email" />
+        <Field id={id} name="phone" label="Phone" type="tel" required auto="tel" />
+        <Field id={id} name="student_name" label="Student name" />
+        <Field id={id} name="grad_year" label="Student graduation year" ph="Graduation year" options={GRAD_YEARS} />
+        <Field id={id} name="message" label="How can we help?" full rows={3} ph="How can we help? Tell us about your student." />
         <div className="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabIndex={-1} autoComplete="off" /></label></div>
         {SMS.map(([name, n, text]) => (
           <div key={name} className="full consent consent-sms">

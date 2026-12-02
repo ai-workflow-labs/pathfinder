@@ -148,22 +148,41 @@
   }
   if (posts.length) applyKb();
 
-  /* Long reviews: read more */
+  /* Long reviews: read more. In the home review strip the full review opens in a dialog (the strip
+     pauses while it is open); elsewhere the card expands in place. */
+  function openReview(card, dialog, strip) {
+    var name = card.querySelector(".review-name").textContent;
+    dialog.querySelector(".avatar").textContent = card.querySelector(".avatar").textContent;
+    dialog.querySelector(".review-name").textContent = name;
+    dialog.querySelector(".review-source").textContent = card.querySelector(".review-source").textContent;
+    dialog.querySelector(".review-dialog-text").textContent = card.querySelector(".clamp").textContent;
+    var wasPaused = strip.classList.contains("is-paused");
+    strip.classList.add("is-paused");
+    dialog.addEventListener("close", function () { if (!wasPaused) strip.classList.remove("is-paused"); }, { once: true });
+    dialog.showModal();
+  }
   document.querySelectorAll(".review .clamp").forEach(function (p) {
     if (p.scrollHeight - p.clientHeight < 8) return;
+    var card = p.closest(".review");
+    var strip = card.closest("[data-marquee]");
+    var dialog = strip && strip.querySelector(".review-dialog");
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "read-more";
     btn.textContent = "Read full review";
-    btn.setAttribute("aria-expanded", "false");
-    btn.addEventListener("click", function () {
-      var card = p.closest(".review");
-      var open = card.classList.toggle("is-expanded");
-      btn.textContent = open ? "Show less" : "Read full review";
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
+    if (dialog && dialog.showModal) {
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.addEventListener("click", function () { openReview(card, dialog, strip); });
+    } else {
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        var open = card.classList.toggle("is-expanded");
+        btn.textContent = open ? "Show less" : "Read full review";
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
     if (p.closest("[aria-hidden='true']")) btn.tabIndex = -1;
-    p.parentNode.appendChild(btn);
+    card.appendChild(btn);
   });
 
   /* SMS consent text: two lines until "Read more" */

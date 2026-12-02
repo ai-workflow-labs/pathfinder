@@ -1,7 +1,7 @@
 # Pathfinders Advisors | website redesign (review build)
 
 Redesign of [pathfindersadvisors.com](https://www.pathfindersadvisors.com/) for client review.
-Live preview: https://krishna-incrementors.github.io/pathfindersadvisors-redesign/
+Live preview: https://pathfinder-rust-pi.vercel.app/
 
 The preview is **noindex** (meta robots + robots.txt) so it never competes with the live site in Google.
 Canonical tags already point at the live www.pathfindersadvisors.com URLs.

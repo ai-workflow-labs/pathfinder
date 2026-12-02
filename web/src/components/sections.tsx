@@ -32,7 +32,9 @@ export function QuoteCards({ ids }: { ids: string }) {
 }
 
 /** Home page reviews as a slow right-to-left strip. The second copy is only for the seamless loop:
- *  hidden from screen readers and not focusable. A button pauses the motion (WCAG 2.2.2). */
+ *  hidden from screen readers, its buttons taken out of the tab order by main.js (not inert, so a
+ *  mouse click on a copied card still works). A button pauses the motion (WCAG 2.2.2). Each card shows
+ *  five lines; "Read full review" (added by main.js when the text is longer) opens the dialog below. */
 export function ReviewMarquee({ ids }: { ids: string }) {
   const cards: [string, string, string][] = [
     ...ids.split(",").map((k) => [C.QUOTES[k].name, C.QUOTES[k].meta, C.QUOTES[k].text] as [string, string, string]),
@@ -48,8 +50,14 @@ export function ReviewMarquee({ ids }: { ids: string }) {
       <button type="button" className="marquee-toggle" aria-pressed="false">Pause reviews</button>
       <div className="marquee-viewport"><div className="marquee-track">
         <div className="marquee-set" role="list" aria-label="Family reviews">{set}</div>
-        <div className="marquee-set" aria-hidden="true" inert>{set}</div>
+        <div className="marquee-set" aria-hidden="true">{set}</div>
       </div></div>
+      <dialog className="review-dialog" aria-labelledby="review-dialog-name">
+        <div className="review-head"><span className="avatar" aria-hidden="true"></span>
+          <div><div className="review-name" id="review-dialog-name"></div><div className="review-source"></div></div></div>
+        <p className="review-dialog-text"></p>
+        <form method="dialog"><button className="btn btn-sm" type="submit">Close</button></form>
+      </dialog>
     </div>
   );
 }

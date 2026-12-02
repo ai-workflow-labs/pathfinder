@@ -60,7 +60,7 @@ export default function HomePage({ root, page }: ContentProps) {
             </div>
             <div className="stat stat-wide" role="listitem">
               <div className="stat-value">ROE</div>
-              <div className="stat-label">Return on Education guides every recommendation</div>
+              <div className="stat-label">Return on Education guides<br />every recommendation</div>
             </div>
             <div className="stat" role="listitem">
               <div className="stat-value">Career-First</div>

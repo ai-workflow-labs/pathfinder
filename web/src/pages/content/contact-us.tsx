@@ -30,19 +30,27 @@ export default function ContactUsPage({ root, page }: ContentProps) {
             <p className="muted">
               Choose a time that works for your family. Your advisor will learn about your student, point out common blind spots and help you decide what to do next.
             </p>
-            <div className="card" style={{ padding: "8px", marginTop: "20px" }}>
-              <iframe className="booking-frame" src={`${C.BOOK_URL}`} title="Book a Pathfinders family strategy call"></iframe>
+            <div className="card call-card">
+              <h3>What happens on the call</h3>
+              <ul className="call-facts" aria-label="About the call">
+                <li>Complimentary</li>
+                <li>About 1 hour</li>
+                <li>Virtual, for families across the United States</li>
+              </ul>
+              <p className="muted">
+                We’ll learn more about your student, where your family is today, and what questions or concerns you have about the road ahead. In this conversation, we:
+              </p>
+              <ul className="check-list">
+                <li>Learn about your child’s interests, strengths, and aspirations</li>
+                <li>Uncover common blind spots that derail many students</li>
+                <li>Answer the big question: “What should we do next?”</li>
+              </ul>
+              <p className="call-note">
+                Most families leave that conversation having learned more about their student’s career thoughts than they knew before the call.
+              </p>
             </div>
-            <p className="muted" style={{ fontSize: ".95rem", marginTop: "12px" }}>
-              Calendar not loading?{" "}
-              <a href={`${C.BOOK_URL}`} target="_blank" rel="noopener">Open the booking page in a new tab</a>
-              .
-            </p>
-          </div>
-          <div className="contact-aside">
-            <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
-            <div className="card qr-card reveal">
-              <img src={`${C.WP}2026/10/pf-advising-session-qr.png`} alt="QR code to book a Pathfinders advising session" width="120" height="120" loading="lazy" />
+            <div className="card qr-card">
+              <img src={`${root}assets/img/booking-qr.png`} alt="QR code to book a Pathfinders advising session" width="120" height="120" loading="lazy" />
               <div>
                 <h3 style={{ fontSize: "1.05rem", marginBottom: "6px" }}>On your phone?</h3>
                 <p className="muted" style={{ margin: "0", fontSize: ".98rem" }}>
@@ -52,6 +60,9 @@ export default function ContactUsPage({ root, page }: ContentProps) {
                 </p>
               </div>
             </div>
+          </div>
+          <div className="contact-aside">
+            <div className="reveal"><LeadForm root={root} pagePath={page.path} /></div>
             <div className="card reveal">
               <h3 style={{ fontSize: "1.05rem" }}>Follow us on social media</h3>
               <p className="muted" style={{ fontSize: ".98rem" }}>College and career tips, workshop dates and family stories.</p>
