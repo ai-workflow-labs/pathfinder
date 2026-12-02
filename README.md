@@ -43,8 +43,7 @@ npm run build:live            # live build (indexable, tracking tags, real robot
 python3 -m http.server 4178 --directory out
 ```
 
-Vercel builds with the settings in `vercel.json` (review build, output `web/out`).
-Pushing to `main` also runs `.github/workflows/deploy.yml`, which builds and publishes `web/out/` to the `gh-pages` branch.
+Vercel builds with the settings in `vercel.json` (review build, output `web/out`) on every push to `main`.
 
 ## Structured data (JSON-LD), generated per page
 
