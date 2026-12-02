@@ -1,0 +1,10 @@
+{
+ "_about": "Exact HTML removed from imported posts at build time, so a re-import of the old site does not bring it back.",
+ "fixes": [
+  {
+   "slug": "why-financial-aid-appeals-are-the-most-overlooked-opportunity-in-college-planning",
+   "remove": "\n\n<p>If you&#8217;d like, I can turn this into:</p>\n\n<ul>\n<li>A LinkedIn article for advisor outreach</li>\n\n<li>A shorter email version for partner prospecting</li>\n\n<li>Or a downloadable PDF lead magnet for Pathfinders</li>\n</ul>\n\n<p>Just tell me 👍</p>",
+   "reason": "Leftover AI chat text at the end of the post (approved by the user 2026-12-02)."
+  }
+ ]
+}

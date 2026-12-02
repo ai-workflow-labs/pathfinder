@@ -162,7 +162,29 @@
       btn.textContent = open ? "Show less" : "Read full review";
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
+    if (p.closest("[aria-hidden='true']")) btn.tabIndex = -1;
     p.parentNode.appendChild(btn);
+  });
+
+  /* SMS consent text: two lines until "Read more" */
+  document.querySelectorAll(".consent-more").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = btn.closest(".consent-sms");
+      var open = box.classList.toggle("is-open");
+      btn.textContent = open ? "Read less" : "Read more";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+
+  /* Review strip: pause / play */
+  document.querySelectorAll("[data-marquee]").forEach(function (m) {
+    var t = m.querySelector(".marquee-toggle");
+    if (!t) return;
+    t.addEventListener("click", function () {
+      var paused = m.classList.toggle("is-paused");
+      t.textContent = paused ? "Play reviews" : "Pause reviews";
+      t.setAttribute("aria-pressed", paused ? "true" : "false");
+    });
   });
 
   /* Forms: validate, then hand off. Set data-endpoint on a form to post it to your CRM. */

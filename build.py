@@ -216,6 +216,10 @@ FP_FAQS = [
 
 # --------------------------------------------------------------------------- page config
 POST_PAGES = json.loads((ROOT_DIR / "src" / "data" / "post_pages.json").read_text(encoding="utf-8"))
+for _fix in json.loads((ROOT_DIR / "src" / "data" / "content_fixes.json").read_text(encoding="utf-8"))["fixes"]:
+    _post = next(x for x in POST_PAGES if x["slug"] == _fix["slug"])
+    assert _post["body"].count(_fix["remove"]) == 1, ("content fix no longer matches", _fix["slug"])
+    _post["body"] = _post["body"].replace(_fix["remove"], "")
 CATEGORY_PAGES = json.loads((ROOT_DIR / "src" / "data" / "categories.json").read_text(encoding="utf-8"))
 LOCATIONS = json.loads((ROOT_DIR / "src" / "data" / "locations.json").read_text(encoding="utf-8"))
 TAG_PAGES = json.loads((ROOT_DIR / "src" / "data" / "tags.json").read_text(encoding="utf-8"))  # tools/import_tags.py
@@ -396,16 +400,6 @@ def initials(name):
 # --------------------------------------------------------------------------- renderers
 
 
-def r_reviews(_arg, ctx):
-    cards = []
-    for name, text in GOOGLE_REVIEWS:
-        cards.append(
-            f'<article class="review reveal"><div class="review-head"><span class="avatar" aria-hidden="true">{e(initials(name))}</span>'
-            f'<div><div class="review-name">{e(name)}</div><div class="review-source">Posted on Google</div></div></div>'
-            f'<p class="clamp">{e(text)}</p></article>')
-    return '<div class="reviews">' + "".join(cards) + "</div>"
-
-
 def r_quote(arg, ctx):
     q = QUOTES[arg]
     return (f'<figure class="featured-quote reveal"><div class="qmark" aria-hidden="true">“</div><div>'
@@ -507,17 +501,18 @@ FORM_ENDPOINT = ""
 CONSENT = "By submitting this form, I agree to receive email communications from Pathfinders College &amp; Career Advisors related to my inquiry."
 
 
-def field(name, label, typ="text", required=False, full=False, auto=None, options=None, rows=None):
+def field(name, label, typ="text", required=False, full=False, auto=None, options=None, rows=None, ph=None):
     req = ' <span class="req" aria-hidden="true">*</span>' if required else ""
     r = " required" if required else ""
     a = f' autocomplete="{auto}"' if auto else ""
+    a += f' placeholder="{e(ph)}"' if ph else ""
     fid = f"f-{name}-{{FORMID}}"
     cls = "field full" if full else "field"
     if options is not None:
         opts = "".join(f'<option value="{e(o)}">{e(o)}</option>' for o in options)
         ctrl = f'<select id="{fid}" name="{name}"{r}><option value="">Select one</option>{opts}</select>'
     elif rows:
-        ctrl = f'<textarea id="{fid}" name="{name}" rows="{rows}"{r}></textarea>'
+        ctrl = f'<textarea id="{fid}" name="{name}" rows="{rows}"{a}{r}></textarea>'
     else:
         ctrl = f'<input id="{fid}" name="{name}" type="{typ}"{a}{r}>'
     return f'<div class="{cls}"><label for="{fid}">{label}{req}</label>{ctrl}</div>'
@@ -531,17 +526,18 @@ _FORM_COUNT = [0]
 
 def r_form(kind, ctx):
     """The site's single lead form. Any {{FORM:...}} token renders it; the argument is ignored."""
-    fields = [field("first_name", "First name", required=True, auto="given-name"),
-              field("last_name", "Last name", required=True, auto="family-name"),
-              field("email", "Email", "email", True, auto="email"),
-              field("phone", "Phone", "tel", auto="tel"),
-              field("student_names", "Student first name(s)"),
+    fields = [field("full_name", "Full name", required=True, full=True, auto="name", ph="Your full name"),
+              field("email", "Email", "email", True, auto="email", ph="you@example.com"),
+              field("phone", "Phone", "tel", True, auto="tel", ph="(555) 123-4567"),
+              field("student_name", "Student name", ph="Your student's name"),
               field("grad_year", "Student graduation year", options=GRAD_YEARS),
-              field("message", "How can we help?", full=True, rows=5)]
+              field("message", "How can we help?", full=True, rows=4, ph="Tell us about your student and what you would like help with.")]
     title, sub = "Send us a message", "Questions about coaching, the course or workshops? We’ll reply by email."
     btn, success = "Send message", "Thank you. A member of our team will reply soon."
-    sms = ('<div class="full consent"><label><input type="checkbox" name="sms_service" value="yes"> I agree to receive non-marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding appointments, scheduling, advising services and other communications related to services I have requested. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</label></div>'
-           '<div class="full consent"><label><input type="checkbox" name="sms_marketing" value="yes"> I agree to receive marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding educational resources, events, programs, services and promotions. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</label></div>'
+    sms = ('<div class="full consent consent-sms"><label><input type="checkbox" name="sms_service" value="yes"> <span class="consent-text" id="{FORMID}-sms1">I agree to receive non-marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding appointments, scheduling, advising services and other communications related to services I have requested. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</span></label>'
+           '<button type="button" class="read-more consent-more" aria-expanded="false" aria-controls="{FORMID}-sms1">Read more</button></div>'
+           '<div class="full consent consent-sms"><label><input type="checkbox" name="sms_marketing" value="yes"> <span class="consent-text" id="{FORMID}-sms2">I agree to receive marketing text messages from Pathfinders College &amp; Career Advisors LLC regarding educational resources, events, programs, services and promotions. Message frequency may vary. Message and data rates may apply. Reply HELP for help or STOP to opt out.</span></label>'
+           '<button type="button" class="read-more consent-more" aria-expanded="false" aria-controls="{FORMID}-sms2">Read more</button></div>'
            f'<p class="full consent" style="margin:0">SMS consent is optional and is not a condition of purchasing or receiving services. See our <a href="{link("/privacy-policy/", ctx["root"])}">Privacy Policy</a> and <a href="{link("/terms-of-service/", ctx["root"])}">Terms of Service</a>.</p>')
     body = "".join(fields)
     ep_attr = f' data-endpoint="{e(FORM_ENDPOINT)}"' if FORM_ENDPOINT else ""
@@ -555,6 +551,25 @@ def r_form(kind, ctx):
                 f'<div class="form-status" role="status" aria-live="polite"></div></form>')
     _FORM_COUNT[0] += 1
     return html_out.replace("{FORMID}", f"lead{_FORM_COUNT[0]}")
+
+
+def r_review_marquee(arg, ctx):
+    """Home page reviews as a slow right-to-left strip. The second copy is for the seamless loop
+    and is hidden from screen readers; a button pauses the motion (WCAG 2.2.2)."""
+    cards = []
+    for k in arg.split(","):
+        q = QUOTES[k]
+        cards.append((q["name"], q["meta"], q["text"]))
+    cards += [(name, "Posted on Google", text) for name, text in GOOGLE_REVIEWS]
+    def card(i, name, meta, text):
+        return (f'<article class="review mq-card"><div class="review-head"><span class="avatar av{i % 3}" aria-hidden="true">{e(initials(name))}</span>'
+                f'<div><div class="review-name">{e(name)}</div><div class="review-source">{e(meta)}</div></div></div>'
+                f'<p class="clamp">{e(text)}</p></article>')
+    one = "".join(card(i, *c) for i, c in enumerate(cards))
+    return (f'<div class="marquee reveal" data-marquee style="--mq-dur:{len(cards) * 9}s">'
+            f'<button type="button" class="marquee-toggle" aria-pressed="false">Pause reviews</button>'
+            f'<div class="marquee-viewport"><div class="marquee-track"><div class="marquee-set" role="list" aria-label="Family reviews">{one}</div>'
+            f'<div class="marquee-set" aria-hidden="true" inert>{one}</div></div></div></div>')
 
 
 CTA_COPY = {
@@ -863,7 +878,7 @@ def category_body(c, root):
 
 
 RENDERERS = {
-    "REVIEWS": r_reviews, "QUOTE": r_quote, "QUOTECARDS": r_quotecards, "ARTICLES": r_articles,
+    "QUOTE": r_quote, "QUOTECARDS": r_quotecards, "REVIEWMARQUEE": r_review_marquee, "ARTICLES": r_articles,
     "FILTERS": r_filters, "FAQ": r_faq, "WORKSHOPS": r_workshops, "GUIDES": r_guides, "FORM": r_form,
     "CTA": r_cta, "VIDEO": r_video, "TESTIMONIALS": r_testimonials, "SITEMAP": r_sitemap, "LOCATIONS": r_locations,
 }
@@ -1084,11 +1099,11 @@ def footer(root):
     return (f'<footer class="site-footer"><div class="container"><div class="footer-grid">'
             f'<div class="footer-brand"><img src="{LOGO_600}" width="600" height="126" alt="Pathfinders College &amp; Career Advisors" loading="lazy">'
             f'<p class="tagline">Career First. College Second.</p><p>Education investment advisors helping families across the United States plan the right career, college and funding path since 2009.</p><p>Join the Career First College Second movement.</p>'
-            f'<div class="socials">{soc}</div></div>'
+            '</div>'
             f'<div><h2>Who we help</h2><ul><li><a href="{root}">Families &amp; students</a></li><li><a href="{root}educators/">School counselors &amp; educators</a></li><li><a href="{root}financial-planners/">Financial planners</a></li></ul></div>'
             f'<div><h2>Learn</h2><ul><li><a href="{root}workshops/">Free workshops</a></li><li><a href="{root}resources/">Knowledge base</a></li><li><a href="{root}#free-guides">Free guides</a></li><li><a href="{SITE}/log-in/">Course login</a></li></ul></div>'
             f'<div><h2>Company</h2><ul><li><a href="{root}about/">About us</a></li><li><a href="{root}contact-us/">Contact</a></li><li><a href="{root}contact-us/#book">Book a strategy call</a></li></ul></div>'
-            f'<p class="footer-line">Career First. College Second. | Education Investment Advisors</p>'
+            f'<div class="footer-social-row"><div class="socials">{soc}</div><p class="footer-line">Career First. College Second. | Education Investment Advisors</p></div>'
             f'</div><div class="footer-bottom"><p style="margin:0">&copy; <span data-year>{NOW.year}</span> Pathfinders College &amp; Career Advisors LLC. All rights reserved.</p>'
             f'<nav aria-label="Legal"><a href="{link("/privacy-policy/", root)}">Privacy Policy</a><a href="{link("/terms-of-service/", root)}">Terms of Service</a><a href="{link("/html-sitemap/", root)}">Sitemap</a></nav></div></div></footer>'
             f'<div class="mobile-cta"><a class="btn" href="{root}contact-us/#book">Book a free strategy call</a></div>')
