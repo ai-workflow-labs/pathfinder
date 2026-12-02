@@ -30,12 +30,13 @@ export const icon = (name: string) =>
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
   C.ICONS[name] + "</svg>";
 
-/** Trademark mark after every visible "Return on Education" and "ROE" (text between tags only). */
+/** Trademark mark after every visible "Return on Education" and "ROE" (text between tags only).
+ *  A ™ the author already typed after the term is replaced by this mark, so it never shows twice. */
 const TM = '<sup class="tm">&trade;</sup>';
 export function markRoe(markup: string) {
   return markup
     .split(/(<[^>]+>)/)
-    .map((part, i) => (i % 2 === 0 ? part.replace(/\b(Return on Education|ROE)\b/g, (m) => m + TM) : part))
+    .map((part, i) => (i % 2 === 0 ? part.replace(/\b(Return on Education|ROE)\b(?:™|&trade;|&#8482;|&#x2122;)?/g, (_m, term: string) => term + TM) : part))
     .join("");
 }
 

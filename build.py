@@ -809,8 +809,7 @@ def with_ctas(body, root):
         return parts[0] + "".join(("" if i not in spots else post_cta(root)) + "<h2" + part for i, part in enumerate(parts[1:], 1))
     paras = body.split("</p>")
     if len(paras) > 6:
-        paras[3] = paras[3] + "</p>" + post_cta(root)
-        return "</p>".join(paras[:3]) + "</p>" + paras[3] + "</p>".join([""] + paras[4:])
+        return "</p>".join(paras[:4]) + "</p>" + post_cta(root) + "</p>".join(paras[4:])
     return body
 
 
@@ -1166,7 +1165,8 @@ def layout(p, body, root):
 # between tags is touched, so attributes, schema and meta stay plain. Swap the
 # <sup> for the approved trademark graphic here once it arrives.
 TM = '<sup class="tm">&trade;</sup>'
-ROE_TEXT = re.compile(r"\b(Return on Education|ROE)\b")
+# A ™ the author already typed after the term is replaced by this mark, so it never shows twice.
+ROE_TEXT = re.compile(r"\b(Return on Education|ROE)\b(?:™|&trade;|&#8482;|&#x2122;)?")
 
 
 def mark_roe(markup):

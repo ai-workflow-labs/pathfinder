@@ -19,8 +19,7 @@ function withCtas(body: string, root: string) {
   }
   const paras = body.split("</p>");
   if (paras.length > 6) {
-    paras[3] = paras[3] + "</p>" + cta;
-    return paras.slice(0, 3).join("</p>") + "</p>" + paras[3] + ["", ...paras.slice(4)].join("</p>");
+    return paras.slice(0, 4).join("</p>") + "</p>" + cta + paras.slice(4).join("</p>");
   }
   return body;
 }
