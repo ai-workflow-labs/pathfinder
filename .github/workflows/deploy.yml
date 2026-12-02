@@ -17,11 +17,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - name: Build site (review build, noindex)
-        run: python3 build.py
-      - name: Push site/ to the gh-pages branch
+        run: cd web && npm ci && npm run build
+      - name: Push web/out/ to the gh-pages branch
         run: |
-          cd site
+          cd web/out
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898299+github-actions[bot]@users.noreply.github.com"

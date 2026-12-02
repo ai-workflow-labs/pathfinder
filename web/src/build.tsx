@@ -1,6 +1,6 @@
 // Static build of the public site: React components rendered to HTML with renderToStaticMarkup.
 // Every page of the public site plus robots.txt, the sitemaps, llms.txt and the RSS feed
-// (docs/node-react-build-plan.md). The output matches build.py page for page.
+// (docs/node-react-build-plan.md). This replaced build.py on 2026-12-02 after matching it page for page.
 //   npm run build        review build (noindex, no tracking)
 //   npm run build:live   live build (indexable, tracking tags)
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";

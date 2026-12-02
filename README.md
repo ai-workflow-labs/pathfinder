@@ -26,24 +26,25 @@ Copy follows Sue's brand documents: *Core Messaging* (category, umbrella stateme
 
 ## Editing
 
-- Page copy: `src/pages/*.html`
-- Shared data (reviews, workshop dates, articles, FAQs, page titles and meta): top of `build.py`
+The site is React components rendered to static HTML at build time (`web/`, Node 24).
+
+- Page copy: `web/src/pages/content/*.tsx` (one file per page), city pages from `src/data/locations.json`
+- Shared data (reviews, workshop dates, FAQs, page list, titles and meta): `web/data/constants.json`
+- Blog posts and other imported content: `src/data/*.json`
 - Styles: `assets/css/style.css` | Behaviour: `assets/js/main.js`
 
-Build locally (Python 3, no packages needed):
+Build locally:
 
 ```bash
-python3 build.py              # review build into site/
-python3 -m http.server 4178 --directory site
+cd web
+npm ci
+npm run build                 # review build into web/out/ (noindex, no tracking)
+npm run build:live            # live build (indexable, tracking tags, real robots.txt)
+python3 -m http.server 4178 --directory out
 ```
 
-Knowledge base search matches titles, summaries and topic/grade terms indexed from each live article. After adding articles to `build.py`, refresh the index:
-
-```bash
-python3 tools/index_articles.py
-```
-
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `site/` to the `gh-pages` branch.
+Vercel builds with the settings in `vercel.json` (review build, output `web/out`).
+Pushing to `main` also runs `.github/workflows/deploy.yml`, which builds and publishes `web/out/` to the `gh-pages` branch.
 
 ## Structured data (JSON-LD), generated per page
 
@@ -60,5 +61,5 @@ Pushing to `main` runs `.github/workflows/deploy.yml`, which builds and publishe
 1. Connect the forms: add `data-endpoint="https://..."` to each `<form data-pf-form>` (CRM / form service). Until then they validate and show a "not connected yet" note.
 2. Confirm the FAQ answers (taken from the brand documents' objection answers, plus timing and virtual-coverage answers from existing site copy).
 3. Copy images and the video from `/wp-content/uploads/` into `assets/` (they are hotlinked from WordPress today).
-4. Build with `python3 build.py --live` (indexable, adds sitemap.xml) and point the domain.
+4. Build with `cd web && npm run build:live` (indexable, real robots.txt, tracking tags) and point the domain.
 5. Re-test schema in Google's Rich Results Test.

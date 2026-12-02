@@ -1,5 +1,5 @@
 // All content the site is built from. Phase 1 reads the same JSON files as the legacy Python
-// build (src/data) plus web/data/constants.json (exported from build.py by tools/export_constants.py).
+// build (src/data) plus web/data/constants.json (site constants and the page list; edit it directly).
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";

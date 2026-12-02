@@ -1,8 +1,8 @@
 """Copy every WordPress upload the built site uses into wp-content/uploads/.
 
-Usage: python3 build.py && python3 tools/fetch_uploads.py
+Usage: (cd web && npm run build) && python3 tools/fetch_uploads.py
 
-Scans site/ for https://www.pathfindersadvisors.com/wp-content/uploads/... and
+Scans web/out/ for https://www.pathfindersadvisors.com/wp-content/uploads/... and
 downloads each file once, to the same path under this repo. The files keep their
 old paths so the old image URLs still work after the domain moves to this site.
 """
@@ -13,7 +13,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_DIR = ROOT / "site"
+SITE_DIR = ROOT / "web" / "out"
 PREFIX = "https://www.pathfindersadvisors.com/wp-content/uploads/"
 pat = re.compile(re.escape(PREFIX) + r"""[^"'\s<>)#?]+""")
 
