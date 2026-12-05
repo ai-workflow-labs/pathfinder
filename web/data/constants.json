@@ -511,6 +511,17 @@
    "community college",
    "financial advisors",
    "college costs"
+  ],
+  "a-test-date-is-a-starting-point-not-the-plan": [
+   "junior",
+   "SAT",
+   "ACT",
+   "careers"
+  ],
+  "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior": [
+   "junior",
+   "SAT",
+   "careers"
   ]
  },
  "PAGES": [
@@ -860,6 +871,32 @@
    "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_stack_RGB.png",
    "name": "College & Career Planning in Denver, CO",
    "city_slug": "/college-career-planning-denver-co/"
+  },
+  {
+   "src": "post",
+   "out": "a-test-date-is-a-starting-point-not-the-plan/index.html",
+   "path": "/a-test-date-is-a-starting-point-not-the-plan/",
+   "nav": "resources",
+   "title": "A Test Date Is a Starting Point, Not the Plan | Pathfinders Advisors",
+   "desc": "Picking an SAT or ACT date is just the first step. Learn how to build a realistic prep plan around your junior's goals, schedule, and current results.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/Pathfinders-ACT-SAT-2026–27-Dates.webp",
+   "name": "A Test Date Is a Starting Point, Not the Plan",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "a-test-date-is-a-starting-point-not-the-plan"
+  },
+  {
+   "src": "post",
+   "out": "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior/index.html",
+   "path": "/sat-scores-rose-in-2026-what-does-that-mean-for-your-junior/",
+   "nav": "resources",
+   "title": "SAT Scores Rose in 2026. What Does That Mean for Your Junior? | Pathfinders Advisors",
+   "desc": "Average SAT scores climbed 16 points for the class of 2026. Here is what the national data means - and doesn't mean - for your junior's preparation.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/09/sat-act-college-planning.jpg",
+   "name": "SAT Scores Rose in 2026. What Does That Mean for Your Junior?",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior"
   },
   {
    "src": "post",
@@ -2818,8 +2855,8 @@
      "what-to-do-if-youre-waitlisted-a-step-by-step-guide-for-parents",
      "virtual-college-interviews-tips-to-make-a-strong-impression-on-screen",
      "is-hiring-a-college-counselor-worth-it-a-parents-honest-guide",
-     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
+     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "understanding-the-css-profile-what-it-is-and-why-it-matters-for-college-aid"
     ],
     "kind": "Tag"
@@ -2870,6 +2907,8 @@
     "path": "/tag/college-choice/",
     "meta_title": "college choice - Pathfinders Advisors",
     "posts": [
+     "a-test-date-is-a-starting-point-not-the-plan",
+     "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
@@ -2944,6 +2983,8 @@
     "path": "/tag/college-planning/",
     "meta_title": "college planning - Pathfinders Advisors",
     "posts": [
+     "a-test-date-is-a-starting-point-not-the-plan",
+     "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
@@ -2971,8 +3012,8 @@
      "virtual-college-interviews-tips-to-make-a-strong-impression-on-screen",
      "is-hiring-a-college-counselor-worth-it-a-parents-honest-guide",
      "how-to-build-a-balanced-college-list-safety-match-and-reach-schools-explained",
-     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
+     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "top-15-college-interview-questions-and-how-to-answer-them",
      "understanding-the-css-profile-what-it-is-and-why-it-matters-for-college-aid",
      "college-chaos-or-course-correction-why-now-is-the-time-for-expert-guidance",
@@ -3016,8 +3057,8 @@
      "virtual-college-interviews-tips-to-make-a-strong-impression-on-screen",
      "is-hiring-a-college-counselor-worth-it-a-parents-honest-guide",
      "how-to-build-a-balanced-college-list-safety-match-and-reach-schools-explained",
-     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
+     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "top-15-college-interview-questions-and-how-to-answer-them",
      "junior-year-the-make-or-break-moment-for-college"
     ],
@@ -3066,6 +3107,8 @@
     "path": "/tag/college-readiness/",
     "meta_title": "College readiness - Pathfinders Advisors",
     "posts": [
+     "a-test-date-is-a-starting-point-not-the-plan",
+     "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "give-the-gift-of-a-clear-career-path",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
      "does-the-psat-still-matter-in-2026",
@@ -3129,6 +3172,8 @@
     "path": "/tag/college-strategy/",
     "meta_title": "college strategy - Pathfinders Advisors",
     "posts": [
+     "a-test-date-is-a-starting-point-not-the-plan",
+     "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
@@ -3148,8 +3193,8 @@
      "act-to-sat-score-conversion-chart-which-score-is-better-for-college-admissions",
      "early-decision-vs-early-action-a-parents-guide-to-whats-best-for-your-child",
      "how-to-build-a-balanced-college-list-safety-match-and-reach-schools-explained",
-     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars",
+     "what-does-a-college-admissions-consultant-actually-do-and-is-it-right-for-your-family",
      "top-15-college-interview-questions-and-how-to-answer-them",
      "college-application-guidance-for-parents",
      "college-chaos-or-course-correction-why-now-is-the-time-for-expert-guidance",
@@ -3179,6 +3224,8 @@
     "path": "/tag/college-tips/",
     "meta_title": "college tips - Pathfinders Advisors",
     "posts": [
+     "a-test-date-is-a-starting-point-not-the-plan",
+     "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
      "does-the-psat-still-matter-in-2026",
      "top-15-college-interview-questions-and-how-to-answer-them",
@@ -3516,6 +3563,8 @@
     "path": "/tag/high-school-parents/",
     "meta_title": "high school parents - Pathfinders Advisors",
     "posts": [
+     "a-test-date-is-a-starting-point-not-the-plan",
+     "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
      "give-the-gift-of-a-clear-career-path",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",

@@ -304,6 +304,11 @@ strong, b { font-weight: 600; }
   .grid-3 { grid-template-columns: 1fr; }
   .grid-2, .split, .split-wide { grid-template-columns: 1fr; }
 }
+/* Split with a tall form on the right: the left column stays pinned while the form scrolls past. */
+@media (min-width: 901px) {
+  .split-pin { align-items: start; }
+  .split-pin > :first-child { position: sticky; top: 120px; }
+}
 @media (min-width: 640px) and (max-width: 900px) { .grid-3.cards-wrap { grid-template-columns: repeat(2, 1fr); } }
 
 .card {

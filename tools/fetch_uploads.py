@@ -9,6 +9,7 @@ old paths so the old image URLs still work after the domain moves to this site.
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -30,7 +31,7 @@ for u in sorted(urls):
     dest.parent.mkdir(parents=True, exist_ok=True)
     for attempt in range(3):
         try:
-            req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (site migration)"})
+            req = urllib.request.Request(urllib.parse.quote(u, safe=":/%"), headers={"User-Agent": "Mozilla/5.0 (site migration)"})
             with urllib.request.urlopen(req, timeout=60) as r:
                 dest.write_bytes(r.read())
             got += 1

@@ -289,7 +289,7 @@ export default function HomePage({ root, page }: ContentProps) {
         </div>
       </section>
       <section className="section bg-cream" id="free-guides">
-        <div className="container split split-wide">
+        <div className="container split split-wide split-pin">
           <div className="reveal">
             <span className="eyebrow">Free resources</span>
             <h2>Two guides every parent should keep handy.</h2>

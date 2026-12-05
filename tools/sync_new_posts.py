@@ -171,9 +171,19 @@ kw = load(DATA / "article_keywords.json")
 kw.update(n_kw)
 save(DATA / "article_keywords.json", kw)
 
+def get_or_empty(url):
+    """The old site's sitemaps and llms.txt answered 404 on 5 Dec 2026. Without them the build uses
+    the post's own modified time for the sitemap date and its title and description for llms.txt."""
+    try:
+        return get(url)
+    except urllib.error.HTTPError as e:
+        print(f"  {url} answered {e.code}; skipped")
+        return ""
+
+
 lastmod = load(DATA / "old_lastmod.json")
-sm = get(SITE + "/post-sitemap.xml")
-for x in n_pages:
+sm = get_or_empty(SITE + "/post-sitemap.xml")
+for x in n_pages if sm else []:
     m = re.search(r"<loc>" + re.escape(SITE + x["path"]) + r"</loc>\s*<lastmod>([^<]+)</lastmod>", sm)
     lastmod["urls"][x["path"]] = {"type": "post", "lastmod": m.group(1) if m else x["date"]}
 save(DATA / "old_lastmod.json", lastmod)
@@ -184,7 +194,7 @@ for p in new:
 save(DATA / "post_guids.json", guids)
 
 llms = load(DATA / "llms.json")
-txt = get(SITE + "/llms.txt")
+txt = get_or_empty(SITE + "/llms.txt")
 LINE = re.compile(r"^- \[(.*?)\]\((https?://[^)]+)\)(?::\s*(.*))?$")
 for line in txt.splitlines():
     m = LINE.match(line)
