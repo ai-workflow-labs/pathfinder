@@ -100,7 +100,7 @@ export default function EducatorsPage({ root, page }: ContentProps) {
         </div>
       </section>
       <section className="section" id="partner">
-        <div className="container split split-wide">
+        <div className="container split split-wide split-pin">
           <div className="reveal">
             <span className="eyebrow">Let’s talk</span>
             <h2>Give every student your guidance and support.</h2>
