@@ -24,12 +24,23 @@ export default function ContactUsPage({ root, page }: ContentProps) {
       </section>
       <section className="section" id="book">
         <div className="container split split-wide" style={{ alignItems: "start" }}>
-          <div className="reveal">
+          <div className="reveal contact-book">
             <span className="eyebrow">Book a free strategy call</span>
             <h2>Want to have a chat? Schedule your meeting with our team now.</h2>
             <p className="muted">
               Choose a time that works for your family. Your advisor will learn about your student, point out common blind spots and help you decide what to do next.
             </p>
+            <div className="card qr-card">
+              <img src={`${root}assets/img/booking-qr.png`} alt="QR code to book a Pathfinders advising session" width="120" height="120" loading="lazy" />
+              <div>
+                <h3 style={{ fontSize: "1.05rem", marginBottom: "6px" }}>On your phone?</h3>
+                <p className="muted" style={{ margin: "0", fontSize: ".98rem" }}>
+                  Click{" "}
+                  <a href={`${C.BOOK_URL}`} target="_blank" rel="noopener">here</a>
+                  {" "}or scan the QR code to open our booking calendar.
+                </p>
+              </div>
+            </div>
             <div className="card call-card">
               <h3>What happens on the call</h3>
               <ul className="call-facts" aria-label="About the call">
@@ -48,17 +59,6 @@ export default function ContactUsPage({ root, page }: ContentProps) {
               <p className="call-note">
                 Most families leave that conversation having learned more about their student’s career thoughts than they knew before the call.
               </p>
-            </div>
-            <div className="card qr-card">
-              <img src={`${root}assets/img/booking-qr.png`} alt="QR code to book a Pathfinders advising session" width="120" height="120" loading="lazy" />
-              <div>
-                <h3 style={{ fontSize: "1.05rem", marginBottom: "6px" }}>On your phone?</h3>
-                <p className="muted" style={{ margin: "0", fontSize: ".98rem" }}>
-                  Click{" "}
-                  <a href={`${C.BOOK_URL}`} target="_blank" rel="noopener">here</a>
-                  {" "}or scan the QR code to open our booking calendar.
-                </p>
-              </div>
             </div>
           </div>
           <div className="contact-aside">

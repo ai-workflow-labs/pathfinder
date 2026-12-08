@@ -148,24 +148,28 @@
   }
   if (posts.length) applyKb();
 
-  /* Long reviews: read more. In the home review strip the full review opens in a dialog (the strip
-     pauses while it is open); elsewhere the card expands in place. */
+  /* Long reviews: read more. Where the cards sit with a dialog (the home review strip, the clamped
+     review cards) the full review opens in it, and the strip pauses while it is open; elsewhere the
+     card expands in place. */
   function openReview(card, dialog, strip) {
     var name = card.querySelector(".review-name").textContent;
     dialog.querySelector(".avatar").textContent = card.querySelector(".avatar").textContent;
     dialog.querySelector(".review-name").textContent = name;
     dialog.querySelector(".review-source").textContent = card.querySelector(".review-source").textContent;
     dialog.querySelector(".review-dialog-text").textContent = card.querySelector(".clamp").textContent;
-    var wasPaused = strip.classList.contains("is-paused");
-    strip.classList.add("is-paused");
-    dialog.addEventListener("close", function () { if (!wasPaused) strip.classList.remove("is-paused"); }, { once: true });
+    if (strip) {
+      var wasPaused = strip.classList.contains("is-paused");
+      strip.classList.add("is-paused");
+      dialog.addEventListener("close", function () { if (!wasPaused) strip.classList.remove("is-paused"); }, { once: true });
+    }
     dialog.showModal();
   }
   document.querySelectorAll(".review .clamp").forEach(function (p) {
     if (p.scrollHeight - p.clientHeight < 8) return;
     var card = p.closest(".review");
     var strip = card.closest("[data-marquee]");
-    var dialog = strip && strip.querySelector(".review-dialog");
+    var scope = strip || card.closest("[data-reviews]");
+    var dialog = scope && scope.querySelector(".review-dialog");
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "read-more";
@@ -182,7 +186,25 @@
       });
     }
     if (p.closest("[aria-hidden='true']")) btn.tabIndex = -1;
-    card.appendChild(btn);
+    var after = p.closest("blockquote") || p;
+    after.parentNode.insertBefore(btn, after.nextSibling);
+  });
+
+  /* About team cards: show "Read more" where the card holds more than the 3 visible lines. */
+  document.querySelectorAll(".team-card").forEach(function (card) {
+    var text = card.querySelector(".team-text");
+    var btn = card.querySelector(".team-toggle");
+    if (!text || !btn) return;
+    var first = text.firstElementChild;
+    var more = text.children.length > 1 || (first && first.scrollHeight - first.clientHeight > 2);
+    if (!more) return;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var open = card.classList.toggle("is-open");
+      btn.textContent = open ? "Show less" : "Read more";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
+    });
   });
 
   /* Review strip: pause / play */
@@ -196,12 +218,64 @@
     });
   });
 
-  /* Reveal on scroll */
+  /* Reveal on scroll. Blocks the page templates tagged with .reveal are kept; any section with no
+     tagged block gets its blocks tagged here (cards in a row one by one), plus photos and callouts
+     inside articles. Siblings are staggered. Nothing is hidden that is already on screen when the
+     page opens, and when the visitor asks for reduced motion nothing is tagged at all. */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var main = document.querySelector("main");
+  var MEDIA = /^(IMG|FIGURE|VIDEO|PICTURE)$/;
+  function isMedia(el) {
+    if (MEDIA.test(el.tagName) || el.classList.contains("video-card")) return true;
+    var only = el.children.length === 1 && el.firstElementChild;
+    return !!only && el.textContent.trim() === only.textContent.trim() && (MEDIA.test(only.tagName) || only.classList.contains("video-card"));
+  }
+  if (main && !reduceMotion && "IntersectionObserver" in window) {
+    var fold = window.innerHeight * 0.92;
+    var tag = function (el) {
+      if (el.closest(".reveal") || el.querySelector(".reveal")) return;
+      if (/^(SCRIPT|STYLE|DIALOG|TEMPLATE)$/.test(el.tagName) || el.hidden) return;
+      var r = el.getBoundingClientRect();
+      if (r.height === 0 || r.top < fold) return;
+      el.classList.add("reveal");
+    };
+    var tagBlock = function (block) {
+      var kids = block.children, cs = getComputedStyle(block);
+      var group = (cs.display.indexOf("grid") > -1 || cs.display.indexOf("flex") > -1) && kids.length > 1 && kids.length <= 24 && block.tagName !== "FORM";
+      if (group) [].forEach.call(kids, tag); else tag(block);
+    };
+    [].forEach.call(main.children, function (sec) {
+      if (sec.classList.contains("hero") || sec.classList.contains("page-hero") || sec.querySelector(".reveal")) return;
+      var box = sec.querySelector(":scope > .container") || sec;
+      if (box.classList.contains("post-layout")) {
+        box.querySelectorAll(".post-left > *, .prose > figure, .prose > .post-cta, .prose > blockquote, .prose > table, .post-main > :not(.prose)").forEach(tag);
+        return;
+      }
+      [].forEach.call(box.children, tagBlock);
+    });
+  }
   var reveals = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && reveals.length) {
+  reveals.forEach(function (el) {
+    if (isMedia(el)) el.classList.add("reveal-media");
+    var sibs = el.parentNode ? [].filter.call(el.parentNode.children, function (c) { return c.classList.contains("reveal"); }) : [];
+    /* stagger by place in the row, so a card on the third row does not wait for the first two rows */
+    var top = el.offsetTop, i = 0;
+    for (var k = 0; k < sibs.length && sibs[k] !== el; k++) if (Math.abs(sibs[k].offsetTop - top) < 8) i++;
+    if (i > 0) el.style.setProperty("--rd", Math.min(i, 5) * 90 + "ms");
+  });
+  function settle(el) {
+    var d = parseFloat(el.style.getPropertyValue("--rd")) || 0;
+    setTimeout(function () {
+      el.classList.remove("reveal", "reveal-media", "is-in");
+      el.style.removeProperty("--rd");
+    }, d + 1100);
+  }
+  if ("IntersectionObserver" in window && reveals.length && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); settle(en.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });

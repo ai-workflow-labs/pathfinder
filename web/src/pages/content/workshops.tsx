@@ -7,7 +7,7 @@ import { Video, Workshops } from "../../components/sections.js";
 export default function WorkshopsPage({ root, page }: ContentProps) {
   return (
     <>
-      <section className="page-hero">
+      <section className="page-hero page-hero-compact">
         <Route />
         <div className="container page-hero-grid">
           <div>
@@ -47,8 +47,8 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </div>
         </div>
       </section>
-      <section className="section" id="register">
-        <div className="container split split-wide" style={{ alignItems: "start" }}>
+      <section className="section section-snug" id="register">
+        <div className="container split split-wide split-pin-end">
           <div className="reveal">
             <span className="eyebrow">Upcoming dates</span>
             <h2>Upcoming free virtual workshops</h2>
@@ -79,7 +79,7 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </aside>
         </div>
       </section>
-      <section className="section bg-cream">
+      <section className="section section-snug bg-cream">
         <div className="container split">
           <div className="reveal">
             <span className="eyebrow">Is this you?</span>
@@ -95,14 +95,14 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </ul>
         </div>
       </section>
-      <section className="section">
+      <section className="section section-snug">
         <div className="container">
           <div className="section-head center reveal">
             <span className="eyebrow">What makes Pathfinders different</span>
             <h2>Most college planning starts in the wrong place.</h2>
             <p>There is a critical difference between how most families plan for college, and how Pathfinders families plan.</p>
           </div>
-          <div className="compare">
+          <div className="compare compare-stacked">
             <div className="compare-col compare-old reveal">
               <span className="compare-tag">The usual way</span>
               <h3>Traditional planning</h3>
@@ -132,7 +132,7 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </blockquote>
         </div>
       </section>
-      <section className="section bg-navy">
+      <section className="section section-snug bg-navy">
         <div className="container split split-wide" style={{ alignItems: "start" }}>
           <div className="reveal">
             <span className="eyebrow">What you’ll learn during the virtual workshop</span>
@@ -188,7 +188,7 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </div>
         </div>
       </section>
-      <section className="section bg-cream">
+      <section className="section section-snug bg-cream">
         <div className="container">
           <div className="section-head center reveal">
             <span className="eyebrow">Our Career-First roadmap</span>
@@ -218,7 +218,7 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section section-snug">
         <div className="container host-card">
           <img className="reveal" src={`${C.WP}2025/04/image3.png`} alt="Aaron Greene, founder and lead advisor at Pathfinders" width="600" height="750" loading="lazy" />
           <div className="reveal">
@@ -241,7 +241,7 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </div>
         </div>
       </section>
-      <section className="section bg-cream">
+      <section className="section section-snug bg-cream">
         <div className="container split">
           <div className="reveal"><Video kind="workshop" /></div>
           <div className="reveal">
@@ -273,16 +273,29 @@ export default function WorkshopsPage({ root, page }: ContentProps) {
           </div>
         </div>
       </section>
-      <section className="section">
-        <div className="container container-narrow">
+      <section className="section section-snug">
+        <div className="container">
           <div className="bonus reveal">
-            <span className="icon-chip"><Icon name="gift" /></span>
-            <div>
-              <span className="eyebrow" style={{ marginBottom: "6px" }}>Exclusive bonus</span>
-              <h2 style={{ fontSize: "1.6rem", marginBottom: "4px" }}>Every Attending Family Receives</h2>
-              <h3 style={{ fontSize: "1.25rem" }}>A Complimentary Family Strategy Session</h3>
-              <p style={{ margin: "0", color: "#2A3B43" }}>
+            <div className="bonus-body">
+              <span className="eyebrow bonus-kicker"><Icon name="gift" />{" "}Exclusive bonus</span>
+              <h2>Every Attending Family Receives</h2>
+              <h3>A Complimentary Family Strategy Session</h3>
+              <p>
                 During this personalized 1-on-1 meeting with Aaron Greene, you’ll discuss your student’s goals, get answers to your biggest questions, and explore the next steps toward a customized education and career plan.
+              </p>
+              <div className="btn-row">
+                <a className="btn" href="#register">
+                  Reserve my seat, it’s free{" "}
+                  <Icon name="arrow" />
+                </a>
+              </div>
+            </div>
+            <div className="bonus-panel">
+              <Route />
+              <span className="bonus-tag">Complimentary</span>
+              <p className="bonus-big">1-on-1</p>
+              <p className="bonus-with">
+                Family strategy session with <strong>Aaron Greene</strong>, Founder {"&"} Lead Advisor
               </p>
             </div>
           </div>

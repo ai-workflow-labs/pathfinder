@@ -157,16 +157,21 @@ export default function AboutPage({ root, page }: ContentProps) {
               <div className="body">
                 <h3 style={{ marginBottom: "4px" }}>Aaron Greene</h3>
                 <div className="role">{"Founder & Lead Advisor"}</div>
-                <p>
-                  With 16 years in college planning and an engineering mindset, Aaron brings a rigorous, people-first approach to connecting students and families with real opportunities.
-                </p>
-                <p>
-                  He holds a degree in mechanical engineering, which shows in his solution-based, rigorous and methodical approach to career and college planning. But that is where the engineering mindset ends: Aaron is a people person, with a heart as big as his knowledge of the US college system.
-                </p>
-                <p>He works with families, connecting students with their dreams and helping families make solid investments in their own futures.</p>
-                <div className="fun-fact">
-                  <strong>Fun fact</strong>
-                  Aaron earned over $40k in financial aid attending college in his chosen path, and he is keen to share his strategies for funding your education.
+                <div className="team-text" id="team-aaron-greene">
+                  <p>
+                    With 16 years in college planning and an engineering mindset, Aaron brings a rigorous, people-first approach to connecting students and families with real opportunities.
+                  </p>
+                  <p>
+                    He holds a degree in mechanical engineering, which shows in his solution-based, rigorous and methodical approach to career and college planning. But that is where the engineering mindset ends: Aaron is a people person, with a heart as big as his knowledge of the US college system.
+                  </p>
+                  <p>He works with families, connecting students with their dreams and helping families make solid investments in their own futures.</p>
+                  <div className="fun-fact">
+                    <strong>Fun fact</strong>
+                    Aaron earned over $40k in financial aid attending college in his chosen path, and he is keen to share his strategies for funding your education.
+                  </div>
+                </div>
+                <div className="team-actions">
+                  <button type="button" className="read-more team-toggle" aria-expanded="false" aria-controls="team-aaron-greene" hidden>Read more</button>
                 </div>
               </div>
             </article>
@@ -175,32 +180,42 @@ export default function AboutPage({ root, page }: ContentProps) {
               <div className="body">
                 <h3 style={{ marginBottom: "4px" }}>Susan Cornish</h3>
                 <div className="role">Pathfinders team</div>
-                <p>
-                  With over 19 years in corporate America and 15+ years as an entrepreneur, Sue brings real-world insight to every family she guides. She’s passionate about helping young people step into the world confident and equipped for their chosen path.
-                </p>
-                <p>She holds a degree in economics.</p>
-                <div className="fun-fact">
-                  <strong>Fun fact</strong>
-                  Sue has not spent a single year using her degree, yet she would not change a thing if she could choose a major again. She loves equipping families to tackle college and career planning with no regrets.
+                <div className="team-text" id="team-susan-cornish">
+                  <p>
+                    With over 19 years in corporate America and 15+ years as an entrepreneur, Sue brings real-world insight to every family she guides. She’s passionate about helping young people step into the world confident and equipped for their chosen path.
+                  </p>
+                  <p>She holds a degree in economics.</p>
+                  <div className="fun-fact">
+                    <strong>Fun fact</strong>
+                    Sue has not spent a single year using her degree, yet she would not change a thing if she could choose a major again. She loves equipping families to tackle college and career planning with no regrets.
+                  </div>
                 </div>
-                <a className="text-link team-link" href={`${root}susan-cornish/`}>
-                  View full profile
-                  <span className="sr-only">{" "}of Susan Cornish</span>
-                </a>
+                <div className="team-actions">
+                  <button type="button" className="read-more team-toggle" aria-expanded="false" aria-controls="team-susan-cornish" hidden>Read more</button>
+                  <a className="text-link team-link" href={`${root}susan-cornish/`}>
+                    View full profile
+                    <span className="sr-only">{" "}of Susan Cornish</span>
+                  </a>
+                </div>
               </div>
             </article>
             <article className="team-card reveal">
-              <div className="photo"><img src={`${C.WP}2026/03/Amy-Wisdom-300x300.webp`} alt="Amy Wisdom" width="600" height="600" loading="lazy" /></div>
+              <div className="photo photo-round"><img src={`${C.WP}2026/03/Amy-Wisdom-300x300.webp`} alt="Amy Wisdom" width="600" height="600" loading="lazy" /></div>
               <div className="body">
                 <h3 style={{ marginBottom: "4px" }}>Amy Wisdom</h3>
                 <div className="role">Pathfinders team</div>
-                <p>
-                  Amy is a dedicated Realtor and proud mom who knows firsthand what it takes to balance a busy career with big family milestones. She brings warmth, organization, and real-world perspective to every family she works with.
-                </p>
-                <a className="text-link team-link" href={`${root}amy-wisdom/`}>
-                  View full profile
-                  <span className="sr-only">{" "}of Amy Wisdom</span>
-                </a>
+                <div className="team-text" id="team-amy-wisdom">
+                  <p>
+                    Amy is a dedicated Realtor and proud mom who knows firsthand what it takes to balance a busy career with big family milestones. She brings warmth, organization, and real-world perspective to every family she works with.
+                  </p>
+                </div>
+                <div className="team-actions">
+                  <button type="button" className="read-more team-toggle" aria-expanded="false" aria-controls="team-amy-wisdom" hidden>Read more</button>
+                  <a className="text-link team-link" href={`${root}amy-wisdom/`}>
+                    View full profile
+                    <span className="sr-only">{" "}of Amy Wisdom</span>
+                  </a>
+                </div>
               </div>
             </article>
             <article className="team-card reveal">
@@ -208,33 +223,43 @@ export default function AboutPage({ root, page }: ContentProps) {
               <div className="body">
                 <h3 style={{ marginBottom: "4px" }}>Aly Foster</h3>
                 <div className="role">Pathfinders team</div>
-                <p>
-                  With a decade of experience guiding families, Aly holds a degree in business administration and knows how to help parents and students make confident, personalized decisions along the way.
-                </p>
-                <div className="fun-fact">
-                  <strong>Fun fact</strong>
-                  Aly moved across the country in her junior year to a new college and major. She knows the stress of big decisions and loves easing the burden for parents when the road ahead seems unclear.
+                <div className="team-text" id="team-aly-foster">
+                  <p>
+                    With a decade of experience guiding families, Aly holds a degree in business administration and knows how to help parents and students make confident, personalized decisions along the way.
+                  </p>
+                  <div className="fun-fact">
+                    <strong>Fun fact</strong>
+                    Aly moved across the country in her junior year to a new college and major. She knows the stress of big decisions and loves easing the burden for parents when the road ahead seems unclear.
+                  </div>
                 </div>
-                <a className="text-link team-link" href={`${root}aly-foster/`}>
-                  View full profile
-                  <span className="sr-only">{" "}of Aly Foster</span>
-                </a>
+                <div className="team-actions">
+                  <button type="button" className="read-more team-toggle" aria-expanded="false" aria-controls="team-aly-foster" hidden>Read more</button>
+                  <a className="text-link team-link" href={`${root}aly-foster/`}>
+                    View full profile
+                    <span className="sr-only">{" "}of Aly Foster</span>
+                  </a>
+                </div>
               </div>
             </article>
             <article className="team-card reveal">
-              <div className="photo">
+              <div className="photo photo-round">
                 <img src={`${C.WP}2026/11/Alyssa-Rader-300x300.webp`} alt="Alyssa Rader" width="600" height="600" loading="lazy" />
               </div>
               <div className="body">
                 <h3 style={{ marginBottom: "4px" }}>Alyssa Rader</h3>
                 <div className="role">Pathfinders team</div>
-                <p>
-                  Alyssa knows firsthand that the college path isn’t always a straight line, after changing her own major three times. She’s passionate about helping students and families navigate their journey with confidence and support.
-                </p>
-                <a className="text-link team-link" href={`${root}alyssa-rader/`}>
-                  View full profile
-                  <span className="sr-only">{" "}of Alyssa Rader</span>
-                </a>
+                <div className="team-text" id="team-alyssa-rader">
+                  <p>
+                    Alyssa knows firsthand that the college path isn’t always a straight line, after changing her own major three times. She’s passionate about helping students and families navigate their journey with confidence and support.
+                  </p>
+                </div>
+                <div className="team-actions">
+                  <button type="button" className="read-more team-toggle" aria-expanded="false" aria-controls="team-alyssa-rader" hidden>Read more</button>
+                  <a className="text-link team-link" href={`${root}alyssa-rader/`}>
+                    View full profile
+                    <span className="sr-only">{" "}of Alyssa Rader</span>
+                  </a>
+                </div>
               </div>
             </article>
           </div>

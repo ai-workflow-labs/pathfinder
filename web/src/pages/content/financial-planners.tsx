@@ -158,7 +158,7 @@ export default function FinancialPlannersPage({ root, page }: ContentProps) {
             <span className="eyebrow">What families say</span>
             <h2>The service your clients will thank you for.</h2>
           </div>
-          <QuoteCards ids="devita,kathy,miranda" />
+          <QuoteCards ids="devita,kathy,miranda" clamp />
         </div>
       </section>
       <section className="section" id="advisor-faq">

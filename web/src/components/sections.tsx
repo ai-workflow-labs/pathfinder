@@ -16,18 +16,31 @@ export function Quote({ id }: { id: string }) {
   );
 }
 
-export function QuoteCards({ ids }: { ids: string }) {
+export function QuoteCards({ ids, clamp = false }: { ids: string; clamp?: boolean }) {
   return (
-    <div className="grid-3 cards-wrap">
+    <div className={clamp ? "grid-3 cards-wrap reviews-clamped" : "grid-3 cards-wrap"} data-reviews={clamp ? "" : undefined}>
       {ids.split(",").map((k) => {
         const q = C.QUOTES[k];
         return (
-          <figure key={k} className="review reveal" style={{ margin: 0 }}><blockquote style={{ margin: 0 }}><p>{q.text}</p></blockquote>
+          <figure key={k} className="review reveal" style={{ margin: 0 }}><blockquote style={{ margin: 0 }}><p className={clamp ? "clamp" : undefined}>{q.text}</p></blockquote>
             <figcaption className="review-head" style={{ margin: "16px 0 0" }}><span className="avatar" aria-hidden="true">{initials(q.name)}</span>
               <div><div className="review-name">{q.name}</div><div className="review-source">{q.meta}</div></div></figcaption></figure>
         );
       })}
+      {clamp ? <ReviewDialog /> : null}
     </div>
+  );
+}
+
+/** The dialog that shows one full review; filled in by main.js from the card that was clicked. */
+function ReviewDialog() {
+  return (
+    <dialog className="review-dialog" aria-labelledby="review-dialog-name">
+      <div className="review-head"><span className="avatar" aria-hidden="true"></span>
+        <div><div className="review-name" id="review-dialog-name"></div><div className="review-source"></div></div></div>
+      <p className="review-dialog-text"></p>
+      <form method="dialog"><button className="btn btn-sm" type="submit">Close</button></form>
+    </dialog>
   );
 }
 
@@ -52,12 +65,7 @@ export function ReviewMarquee({ ids }: { ids: string }) {
         <div className="marquee-set" role="list" aria-label="Family reviews">{set}</div>
         <div className="marquee-set" aria-hidden="true">{set}</div>
       </div></div>
-      <dialog className="review-dialog" aria-labelledby="review-dialog-name">
-        <div className="review-head"><span className="avatar" aria-hidden="true"></span>
-          <div><div className="review-name" id="review-dialog-name"></div><div className="review-source"></div></div></div>
-        <p className="review-dialog-text"></p>
-        <form method="dialog"><button className="btn btn-sm" type="submit">Close</button></form>
-      </dialog>
+      <ReviewDialog />
     </div>
   );
 }
