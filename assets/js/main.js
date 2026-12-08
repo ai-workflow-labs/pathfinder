@@ -207,6 +207,24 @@
     });
   });
 
+  /* Review strip: slows down under the mouse instead of stopping. The playback rate is eased so the
+     strip never jumps; changing the duration would restart it from a different place. */
+  document.querySelectorAll("[data-marquee]").forEach(function (m) {
+    var track = m.querySelector(".marquee-track");
+    var anim = track && track.getAnimations ? track.getAnimations()[0] : null;
+    if (!anim) return;
+    var rate = 1, target = 1, raf = 0;
+    var tick = function () {
+      rate += (target - rate) * 0.08;
+      if (Math.abs(target - rate) < 0.01) rate = target;
+      anim.playbackRate = rate;
+      raf = rate === target ? 0 : requestAnimationFrame(tick);
+    };
+    var ease = function (v) { target = v; if (!raf) raf = requestAnimationFrame(tick); };
+    m.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") ease(0.35); });
+    m.addEventListener("pointerleave", function () { ease(1); });
+  });
+
   /* Review strip: pause / play */
   document.querySelectorAll("[data-marquee]").forEach(function (m) {
     var t = m.querySelector(".marquee-toggle");

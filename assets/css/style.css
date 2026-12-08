@@ -923,12 +923,15 @@ strong, b { font-weight: 600; }
 .footer-social-row { grid-column: 1 / -1; margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
 @media (max-width: 640px) { .footer-social-row { flex-direction: column; align-items: flex-start; } .footer-line { text-align: left; } }
 
-/* Home reviews: slow right-to-left strip, pauses on hover, focus or the button */
+/* Home reviews: right-to-left strip. It slows down under the mouse (main.js eases the playback
+   rate) and pauses on keyboard focus, while a review is open, or with the button. A mouse click on
+   the button leaves it focused but not :focus-visible, so Play really plays again. */
 .marquee { position: relative; margin-top: clamp(24px, 4vw, 40px); }
 .marquee-viewport { overflow: hidden; padding: 6px 0 10px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: mq-scroll var(--mq-dur, 120s) linear infinite; }
 .marquee-set { display: flex; gap: 20px; padding-right: 20px; }
-.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee.is-paused .marquee-track { animation-play-state: paused; }
+.marquee.is-paused .marquee-track { animation-play-state: paused; }
+.marquee:has(:focus-visible) .marquee-track { animation-play-state: paused; }
 @keyframes mq-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .mq-card { width: 340px; flex: none; margin: 0; display: flex; flex-direction: column; }
 .mq-card .clamp { -webkit-line-clamp: 5; }
@@ -1008,4 +1011,21 @@ html:not(.no-js) .team-card:not(.is-open) .team-text > p:first-child {
 @media (min-width: 901px) {
   .team-grid { --team-gap: clamp(20px, 3vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--team-gap); }
   .team-grid > * { flex: 0 0 calc((100% - 2 * var(--team-gap)) / 3); min-width: 0; }
+}
+
+/* Hover highlight for cards that sit in a set but are not links (audience and article cards already
+   have their own). Only on a mouse; a card still arriving on scroll (.reveal) is left alone so its
+   entrance is not cut short. */
+@media (hover: hover) and (pointer: fine) {
+  :is(.cards-wrap > .card:not(a), .team-card, .review:not(.mq-card), .event, .guide-card, .compare-col, .belief):not(.reveal) {
+    transition: transform .35s cubic-bezier(.22, .61, .36, 1), box-shadow .35s ease, border-color .35s ease, background-color .35s ease;
+  }
+  :is(.cards-wrap > .card:not(a), .team-card, .review:not(.mq-card), .event, .guide-card):not(.reveal):hover {
+    transform: translateY(-6px) scale(1.015); box-shadow: var(--shadow); border-color: var(--teal-300);
+  }
+  .compare-col:not(.reveal):hover { transform: translateY(-6px) scale(1.01); box-shadow: var(--shadow); }
+  .compare-new:not(.reveal):hover { box-shadow: var(--shadow-lg); }
+  .belief:not(.reveal):hover { transform: translateY(-6px); background-color: rgba(255,255,255,.1); border-color: rgba(246,163,94,.45); }
+  .guide-card img { transition: transform .6s cubic-bezier(.22, .61, .36, 1); }
+  .guide-card:not(.reveal):hover img { transform: scale(1.05); }
 }

@@ -59,7 +59,7 @@ export function ReviewMarquee({ ids }: { ids: string }) {
       <p className="clamp">{text}</p></article>
   ));
   return (
-    <div className="marquee reveal" data-marquee="" style={{ "--mq-dur": `${cards.length * 9}s` } as CSSProperties}>
+    <div className="marquee reveal" data-marquee="" style={{ "--mq-dur": `${(cards.length * 9 / 1.3).toFixed(1)}s` } as CSSProperties}>
       <button type="button" className="marquee-toggle" aria-pressed="false">Pause reviews</button>
       <div className="marquee-viewport"><div className="marquee-track">
         <div className="marquee-set" role="list" aria-label="Family reviews">{set}</div>
