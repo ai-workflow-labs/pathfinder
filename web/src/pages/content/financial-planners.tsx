@@ -172,7 +172,7 @@ export default function FinancialPlannersPage({ root, page }: ContentProps) {
         </div>
       </section>
       <section className="section bg-cream" id="partner">
-        <div className="container split split-wide">
+        <div className="container split split-wide split-pin">
           <div className="reveal">
             <span className="eyebrow">Partner with Pathfinders</span>
             <h2>Provide your clients with something they can’t get anywhere else.</h2>
