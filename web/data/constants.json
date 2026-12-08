@@ -522,6 +522,15 @@
    "junior",
    "SAT",
    "careers"
+  ],
+  "can-your-business-help-pay-for-your-childs-education": [
+   "business owners",
+   "employee benefit",
+   "Section 127",
+   "educational assistance",
+   "tax",
+   "payroll",
+   "tuition"
   ]
  },
  "PAGES": [
@@ -871,6 +880,19 @@
    "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_stack_RGB.png",
    "name": "College & Career Planning in Denver, CO",
    "city_slug": "/college-career-planning-denver-co/"
+  },
+  {
+   "src": "post",
+   "out": "can-your-business-help-pay-for-your-childs-education/index.html",
+   "path": "/can-your-business-help-pay-for-your-childs-education/",
+   "nav": "resources",
+   "title": "Can Your Business Help Pay for Your Child’s Education? | Pathfinders Advisors",
+   "desc": "A Section 127 educational assistance plan may let a business reimburse eligible education expenses for an employee, including a child who genuinely works there.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/02/iStock-2160173125.jpg",
+   "name": "Can Your Business Help Pay for Your Child’s Education?",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "can-your-business-help-pay-for-your-childs-education"
   },
   {
    "src": "post",
@@ -2983,6 +3005,7 @@
     "path": "/tag/college-planning/",
     "meta_title": "college planning - Pathfinders Advisors",
     "posts": [
+     "can-your-business-help-pay-for-your-childs-education",
      "a-test-date-is-a-starting-point-not-the-plan",
      "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
@@ -3251,6 +3274,7 @@
     "path": "/tag/college-tuition/",
     "meta_title": "College tuition - Pathfinders Advisors",
     "posts": [
+     "can-your-business-help-pay-for-your-childs-education",
      "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
@@ -3282,6 +3306,7 @@
     "path": "/tag/cost-of-college/",
     "meta_title": "cost of college - Pathfinders Advisors",
     "posts": [
+     "can-your-business-help-pay-for-your-childs-education",
      "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
@@ -3758,6 +3783,7 @@
     "path": "/tag/saving-money-on-college/",
     "meta_title": "saving money on college - Pathfinders Advisors",
     "posts": [
+     "can-your-business-help-pay-for-your-childs-education",
      "trump-accounts-vs-529-plans-what-families-saving-for-college-need-to-know",
      "colleges-want-your-student-why-states-and-universities-are-competing-for-families",
      "where-is-your-student-wanted-why-future-lawyers-and-graduate-students-should-think-differently-about-the-undergraduate-decision",
