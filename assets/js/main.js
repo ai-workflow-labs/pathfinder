@@ -254,28 +254,49 @@
       [].forEach.call(box.children, tagBlock);
     });
   }
+  /* Section headings cascade: the heading block itself is not moved, its lines arrive one by one. */
+  if (!reduceMotion) document.querySelectorAll(".section-head.reveal").forEach(function (head) {
+    head.classList.remove("reveal");
+    [].forEach.call(head.children, function (c, n) {
+      c.classList.add("reveal", c.classList.contains("eyebrow") ? "rv-kick" : /^H[1-3]$/.test(c.tagName) ? "rv-blur" : "rv-up");
+      c.dataset.rvStep = n * 120;
+    });
+  });
+  /* Each block gets an entrance that suits what it is, so the page does not repeat one move:
+     people, reviews and dates slide in from the right, articles tip up, other cards lift, two
+     columns arrive from opposite sides, photos open out of a window, navy bands scale up. */
+  var SLIDE = ".team-card, .review, .event", TILT = ".post-card, .guide-card",
+      ZOOM = ".cta-band, .bonus, .city-ready, .stat-callout, .featured-quote, .pull-quote, .marquee",
+      LIFT = ".card, .stat, .mini-step, .step, .belief";
   var reveals = document.querySelectorAll(".reveal");
   reveals.forEach(function (el) {
-    if (isMedia(el)) el.classList.add("reveal-media");
-    var sibs = el.parentNode ? [].filter.call(el.parentNode.children, function (c) { return c.classList.contains("reveal"); }) : [];
-    /* stagger by place in the row, so a card on the third row does not wait for the first two rows */
-    var top = el.offsetTop, i = 0;
-    for (var k = 0; k < sibs.length && sibs[k] !== el; k++) if (Math.abs(sibs[k].offsetTop - top) < 8) i++;
-    if (i > 0) el.style.setProperty("--rd", Math.min(i, 5) * 90 + "ms");
+    var sibs = el.parentNode ? [].filter.call(el.parentNode.children, function (c) { return c.classList.contains("reveal") && !c.dataset.rvStep; }) : [];
+    /* place in the row, so a card on the third row does not wait for the first two rows */
+    var top = el.offsetTop, i = 0, n = 0;
+    for (var k = 0; k < sibs.length; k++) if (Math.abs(sibs[k].offsetTop - top) < 8) { if (sibs[k] === el) i = n; n++; }
+    var v = el.dataset.rvStep ? null
+      : isMedia(el) ? "mask" : el.matches(SLIDE) ? "slide" : el.matches(TILT) ? "tilt" : el.matches(ZOOM) ? "zoom"
+      : n === 2 ? (i === 0 ? "left" : "right") : n > 2 || el.matches(LIFT) ? "lift" : "up";
+    if (v) el.classList.add("rv-" + v);
+    var step = v === "slide" ? 150 : v === "left" || v === "right" ? 160 : 110;
+    var d = el.dataset.rvStep ? +el.dataset.rvStep : Math.min(i, 5) * step;
+    if (d > 0) el.style.setProperty("--rd", d + "ms");
   });
+  if (reveals.length) void document.body.offsetWidth; /* start states are applied before anything arrives */
   function settle(el) {
     var d = parseFloat(el.style.getPropertyValue("--rd")) || 0;
     setTimeout(function () {
-      el.classList.remove("reveal", "reveal-media", "is-in");
+      [].slice.call(el.classList).forEach(function (c) { if (/^(reveal|is-in|rv-[a-z]+)$/.test(c)) el.classList.remove(c); });
       el.style.removeProperty("--rd");
-    }, d + 1100);
+      delete el.dataset.rvStep;
+    }, d + 2100);
   }
   if ("IntersectionObserver" in window && reveals.length && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); settle(en.target); }
       });
-    }, { rootMargin: "0px 0px -10% 0px", threshold: 0 });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0 });
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-in"); });
