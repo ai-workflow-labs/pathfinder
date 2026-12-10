@@ -176,5 +176,73 @@
   "tax",
   "payroll",
   "tuition"
+ ],
+ "high-school-summer-internships": [
+  "internship",
+  "unpaid internship",
+  "job shadowing",
+  "summer job",
+  "sophomore",
+  "junior",
+  "career exploration",
+  "careers"
+ ],
+ "student-loan-default-financial-advisors": [
+  "student loans",
+  "loan default",
+  "student debt",
+  "financial advisors",
+  "529",
+  "Return on Education",
+  "ROE",
+  "graduate on time"
+ ],
+ "kentucky-colleges-compared": [
+  "Kentucky",
+  "University of Kentucky",
+  "Louisville",
+  "Western Kentucky",
+  "Northern Kentucky",
+  "Bellarmine",
+  "Transylvania",
+  "tuition",
+  "college costs"
+ ],
+ "kentucky-nursing-colleges-compared": [
+  "Kentucky",
+  "nursing",
+  "nurse",
+  "nursing school",
+  "NCLEX",
+  "healthcare careers",
+  "tuition",
+  "college costs"
+ ],
+ "ohio-colleges-compared": [
+  "Ohio",
+  "Ohio State",
+  "Miami University",
+  "Cincinnati",
+  "Bowling Green",
+  "Kent State",
+  "Xavier",
+  "Dayton",
+  "Case Western",
+  "tuition",
+  "college costs"
+ ],
+ "ohio-nursing-colleges-compared": [
+  "Ohio",
+  "nursing",
+  "nurse",
+  "nursing school",
+  "NCLEX",
+  "Kent State",
+  "Ohio State",
+  "Cincinnati",
+  "Xavier",
+  "Case Western",
+  "healthcare careers",
+  "tuition"
  ]
 }

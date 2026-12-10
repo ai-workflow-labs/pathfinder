@@ -21,7 +21,7 @@ export default function FinancialPlannersPage({ root, page }: ContentProps) {
             <h1>You want your clients to make the most of their assets.</h1>
             <p className="lead">
               <strong style={{ color: "#fff" }}>We can help.</strong>
-              {" "}One of your clients’ largest planned expenditures isn’t retirement. It’s their children’s education. We help ensure those education dollars are invested with the same discipline and intentionality you bring to managing their wealth.
+              {" "}One of your clients’ largest planned expenditures isn’t retirement. It’s their children’s education. We help ensure those education dollars are used with the same discipline and intentionality you bring to managing their wealth.
             </p>
             <div className="btn-row hero-actions">
               <a className="btn" href="#partner">
@@ -43,7 +43,7 @@ export default function FinancialPlannersPage({ root, page }: ContentProps) {
             <span className="eyebrow">The opportunity</span>
             <h2>College funds are a huge part of their portfolios.</h2>
             <p className="lead">
-              What could you do if you could free up 10% / 20% / or even 30% of that portfolio just by making sure their college-bound student makes a school option that most aligns with their interests and skills?
+              The average student takes six years to graduate with a typical four-year undergraduate degree. What could you do if you could free up 10%, 20% or even 30% of the 529 funds in their portfolio, just by making sure their student chooses a school that fits their interests and skills?
             </p>
             <p>
               At Pathfinders, we can help your clients help their students by following our proven process to choose the school to meet those needs and access appropriate financial aid that will add value to their portfolios.
@@ -166,7 +166,7 @@ export default function FinancialPlannersPage({ root, page }: ContentProps) {
           <div className="sticky reveal">
             <span className="eyebrow">Advisor questions</span>
             <h2>A partner that complements, never competes.</h2>
-            <p className="muted">We know introducing a partner to your clients is a trust decision. Here is how we work alongside your practice.</p>
+            <p className="muted">We know introducing a partner to your clients is a trust decision and that you value the relationship you’ve worked hard to build.</p>
           </div>
           <div className="reveal"><Faq kind="planners" /></div>
         </div>

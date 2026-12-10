@@ -843,9 +843,11 @@ strong, b { font-weight: 600; }
 .post-body figure { margin: 1.6em 0; }
 .post-body figcaption { font-size: .9rem; color: var(--muted); margin-top: 8px; }
 .post-body blockquote { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--orange-brand); color: var(--navy); }
-.post-body table { width: 100%; border-collapse: collapse; font-size: .96rem; display: block; overflow-x: auto; }
+.post-body table { width: 100%; border-collapse: collapse; font-size: .96rem; display: block; overflow-x: auto; margin: 1.2em 0 1.4em; }
+.post-body .table-note { font-size: .9rem; color: var(--muted); margin-top: -.4em; }
 .post-body th, .post-body td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
 .post-body th { background: var(--teal-50); color: var(--navy); }
+@media (max-width: 480px) { .post-body table { font-size: .82rem; line-height: 1.4; } .post-body th, .post-body td { padding: 8px 6px; } }
 .post-body iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; border-radius: var(--radius); }
 .post-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
 .post-tags { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }

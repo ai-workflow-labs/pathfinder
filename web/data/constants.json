@@ -272,7 +272,7 @@
   [
    "Will Pathfinders compete with my services?",
    [
-    "No. Pathfinders complements financial planning by focusing on career discovery and education strategy, so you remain the family's primary financial strategist."
+    "No. Pathfinders complements financial planning by focusing on career discovery and education strategy, so you remain the family's primary long-term financial strategist."
    ]
   ],
   [
@@ -530,6 +530,74 @@
    "educational assistance",
    "tax",
    "payroll",
+   "tuition"
+  ],
+  "high-school-summer-internships": [
+   "internship",
+   "unpaid internship",
+   "job shadowing",
+   "summer job",
+   "sophomore",
+   "junior",
+   "career exploration",
+   "careers"
+  ],
+  "student-loan-default-financial-advisors": [
+   "student loans",
+   "loan default",
+   "student debt",
+   "financial advisors",
+   "529",
+   "Return on Education",
+   "ROE",
+   "graduate on time"
+  ],
+  "kentucky-colleges-compared": [
+   "Kentucky",
+   "University of Kentucky",
+   "Louisville",
+   "Western Kentucky",
+   "Northern Kentucky",
+   "Bellarmine",
+   "Transylvania",
+   "tuition",
+   "college costs"
+  ],
+  "kentucky-nursing-colleges-compared": [
+   "Kentucky",
+   "nursing",
+   "nurse",
+   "nursing school",
+   "NCLEX",
+   "healthcare careers",
+   "tuition",
+   "college costs"
+  ],
+  "ohio-colleges-compared": [
+   "Ohio",
+   "Ohio State",
+   "Miami University",
+   "Cincinnati",
+   "Bowling Green",
+   "Kent State",
+   "Xavier",
+   "Dayton",
+   "Case Western",
+   "tuition",
+   "college costs"
+  ],
+  "ohio-nursing-colleges-compared": [
+   "Ohio",
+   "nursing",
+   "nurse",
+   "nursing school",
+   "NCLEX",
+   "Kent State",
+   "Ohio State",
+   "Cincinnati",
+   "Xavier",
+   "Case Western",
+   "healthcare careers",
    "tuition"
   ]
  },
@@ -880,6 +948,84 @@
    "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2025/01/Pathfinders_stack_RGB.png",
    "name": "College & Career Planning in Denver, CO",
    "city_slug": "/college-career-planning-denver-co/"
+  },
+  {
+   "src": "post",
+   "out": "high-school-summer-internships/index.html",
+   "path": "/high-school-summer-internships/",
+   "nav": "resources",
+   "title": "Summer Internships for High Schoolers | Pathfinders Advisors",
+   "desc": "Why parents of high school sophomores and juniors should explore summer internships and job shadowing now, where to look, and how to plan for summer 2027.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/high-school-summer-internship.jpg",
+   "name": "The Best Investment Your High School Student Could Make This Summer Might Not Come with a Paycheck",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "high-school-summer-internships"
+  },
+  {
+   "src": "post",
+   "out": "student-loan-default-financial-advisors/index.html",
+   "path": "/student-loan-default-financial-advisors/",
+   "nav": "resources",
+   "title": "9.8 Million in Student Loan Default | Pathfinders Advisors",
+   "desc": "9.8 million borrowers are in federal student loan default. Five questions financial advisors should ask families about college costs, timing and career plans.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/financial-advisor-student-loan-conversation.jpg",
+   "name": "9.8 Million Student Loan Borrowers in Default: What Financial Advisors Should Be Discussing With Families Today",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "student-loan-default-financial-advisors"
+  },
+  {
+   "src": "post",
+   "out": "kentucky-colleges-compared/index.html",
+   "path": "/kentucky-colleges-compared/",
+   "nav": "resources",
+   "title": "10 Kentucky Colleges Compared by Cost | Pathfinders Advisors",
+   "desc": "Compare 2026-27 tuition, housing and four-year costs at 10 Kentucky colleges, from Morehead State to Transylvania, plus five questions to ask before you choose.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/kentucky-colleges-compared.jpg",
+   "name": "10 Kentucky Colleges Compared: What Are You Really Getting for Your Education Investment?",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "kentucky-colleges-compared"
+  },
+  {
+   "src": "post",
+   "out": "kentucky-nursing-colleges-compared/index.html",
+   "path": "/kentucky-nursing-colleges-compared/",
+   "nav": "resources",
+   "title": "7 Kentucky Nursing Colleges Compared | Pathfinders Advisors",
+   "desc": "Compare 2026-27 costs at 7 Kentucky nursing colleges, including UK, Louisville and Bellarmine, plus what to ask about NCLEX pass rates and clinical rotations.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/kentucky-nursing-colleges-compared.jpg",
+   "name": "7 Kentucky Nursing Colleges Compared: What Are You Really Getting for Your Education Investment?",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "kentucky-nursing-colleges-compared"
+  },
+  {
+   "src": "post",
+   "out": "ohio-colleges-compared/index.html",
+   "path": "/ohio-colleges-compared/",
+   "nav": "resources",
+   "title": "10 Ohio Colleges Compared by Cost | Pathfinders Advisors",
+   "desc": "Compare 2026-27 tuition, housing and four-year costs at 10 Ohio colleges, including Ohio State, Miami and Cincinnati, plus five questions to ask first.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/ohio-colleges-compared.jpg",
+   "name": "10 Ohio Colleges Compared: What Are You Really Getting for Your Education Investment?",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "ohio-colleges-compared"
+  },
+  {
+   "src": "post",
+   "out": "ohio-nursing-colleges-compared/index.html",
+   "path": "/ohio-nursing-colleges-compared/",
+   "nav": "resources",
+   "title": "5 Ohio Nursing Colleges Compared | Pathfinders Advisors",
+   "desc": "Compare 2026-27 costs at 5 Ohio nursing colleges, including Kent State, Ohio State and Xavier, plus what to ask about NCLEX pass rates and clinical rotations.",
+   "og": "https://www.pathfindersadvisors.com/wp-content/uploads/2026/12/ohio-nursing-colleges-compared.jpg",
+   "name": "5 Ohio Nursing Colleges Compared: What Are You Really Getting for Your Education Investment?",
+   "noindex": false,
+   "canonical": null,
+   "post_slug": "ohio-nursing-colleges-compared"
   },
   {
    "src": "post",
@@ -2749,6 +2895,9 @@
     "path": "/tag/career-prep/",
     "meta_title": "career prep - Pathfinders Advisors",
     "posts": [
+     "high-school-summer-internships",
+     "kentucky-nursing-colleges-compared",
+     "ohio-nursing-colleges-compared",
      "the-four-year-degree-may-be-becoming-a-three-year-investment",
      "how-to-pick-a-college-when-youre-undecided-on-a-major-a-career-first-approach",
      "7-education-investment-mistakes-that-could-cost-families-hundreds-of-thousands-of-dollars"
@@ -2929,6 +3078,10 @@
     "path": "/tag/college-choice/",
     "meta_title": "college choice - Pathfinders Advisors",
     "posts": [
+     "kentucky-colleges-compared",
+     "kentucky-nursing-colleges-compared",
+     "ohio-colleges-compared",
+     "ohio-nursing-colleges-compared",
      "a-test-date-is-a-starting-point-not-the-plan",
      "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
@@ -3005,6 +3158,12 @@
     "path": "/tag/college-planning/",
     "meta_title": "college planning - Pathfinders Advisors",
     "posts": [
+     "high-school-summer-internships",
+     "student-loan-default-financial-advisors",
+     "kentucky-colleges-compared",
+     "kentucky-nursing-colleges-compared",
+     "ohio-colleges-compared",
+     "ohio-nursing-colleges-compared",
      "can-your-business-help-pay-for-your-childs-education",
      "a-test-date-is-a-starting-point-not-the-plan",
      "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
@@ -3195,6 +3354,12 @@
     "path": "/tag/college-strategy/",
     "meta_title": "college strategy - Pathfinders Advisors",
     "posts": [
+     "high-school-summer-internships",
+     "student-loan-default-financial-advisors",
+     "kentucky-colleges-compared",
+     "kentucky-nursing-colleges-compared",
+     "ohio-colleges-compared",
+     "ohio-nursing-colleges-compared",
      "a-test-date-is-a-starting-point-not-the-plan",
      "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
@@ -3274,6 +3439,8 @@
     "path": "/tag/college-tuition/",
     "meta_title": "College tuition - Pathfinders Advisors",
     "posts": [
+     "kentucky-colleges-compared",
+     "ohio-colleges-compared",
      "can-your-business-help-pay-for-your-childs-education",
      "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
@@ -3306,6 +3473,11 @@
     "path": "/tag/cost-of-college/",
     "meta_title": "cost of college - Pathfinders Advisors",
     "posts": [
+     "student-loan-default-financial-advisors",
+     "kentucky-colleges-compared",
+     "kentucky-nursing-colleges-compared",
+     "ohio-colleges-compared",
+     "ohio-nursing-colleges-compared",
      "can-your-business-help-pay-for-your-childs-education",
      "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
@@ -3437,6 +3609,7 @@
     "path": "/tag/financial-aid/",
     "meta_title": "Financial Aid - Pathfinders Advisors",
     "posts": [
+     "student-loan-default-financial-advisors",
      "true-cost-of-a-college-degree",
      "a-college-just-cut-tuition-by-30000-why-families-may-not-save-a-dime",
      "the-hidden-cost-of-college-new-federal-rules-put-college-value-under-the-microscope",
@@ -3588,6 +3761,11 @@
     "path": "/tag/high-school-parents/",
     "meta_title": "high school parents - Pathfinders Advisors",
     "posts": [
+     "high-school-summer-internships",
+     "kentucky-colleges-compared",
+     "kentucky-nursing-colleges-compared",
+     "ohio-colleges-compared",
+     "ohio-nursing-colleges-compared",
      "a-test-date-is-a-starting-point-not-the-plan",
      "sat-scores-rose-in-2026-what-does-that-mean-for-your-junior",
      "true-cost-of-a-college-degree",
@@ -3783,6 +3961,7 @@
     "path": "/tag/saving-money-on-college/",
     "meta_title": "saving money on college - Pathfinders Advisors",
     "posts": [
+     "student-loan-default-financial-advisors",
      "can-your-business-help-pay-for-your-childs-education",
      "trump-accounts-vs-529-plans-what-families-saving-for-college-need-to-know",
      "colleges-want-your-student-why-states-and-universities-are-competing-for-families",
