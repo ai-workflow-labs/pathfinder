@@ -20,6 +20,131 @@
       "statusCode": 302
     },
     {
+      "source": "/login/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/login",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/log-in/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/log-in",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/register/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/register",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/my-account/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/my-account",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/account/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/account",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/profile/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/profile",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/my-profile/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/my-profile",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/members/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/members",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/news-feed/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/news-feed",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/password-reset/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/password-reset",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/activate/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/activate",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/test-login/",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/test-login",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
+      "source": "/members/:path+",
+      "destination": "https://pathfindersadvisors.lovable.app/login",
+      "statusCode": 302
+    },
+    {
       "source": "/homepage-v2/",
       "destination": "/",
       "statusCode": 301

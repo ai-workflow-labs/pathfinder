@@ -157,7 +157,7 @@ export function Document({ page, root, main }: { page: Page; root: string; main:
         <div className="nav-backdrop" aria-hidden="true"></div>
         <main id="main" dangerouslySetInnerHTML={{ __html: main }} />
         <Footer root={root} />
-        <div className="mobile-cta"><a className="btn" href={`${root}contact-us/#book`}>Book a free strategy call</a></div>
+        <div className="mobile-cta"><a className="btn" href={`${root}contact-us/#book`}>Schedule Your Consultation</a></div>
         <script src={`${root}assets/js/main.js?v=${VERSION}`} defer />
       </body>
     </html>
