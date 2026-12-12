@@ -854,6 +854,12 @@ strong, b { font-weight: 600; }
 .post-tags h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .post-tags ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .post-tags li { background: var(--teal-50); color: var(--navy); border-radius: 999px; padding: 4px 12px; font-size: .85rem; }
+.post-recent { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.post-recent h2 { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.post-recent ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.post-recent a { display: block; color: var(--navy); font-weight: 600; text-decoration: none; line-height: 1.4; }
+.post-recent a:hover, .post-recent a:focus-visible { text-decoration: underline; }
+.post-recent time { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px; }
 .post-body a, .post-body p, .post-body li { overflow-wrap: anywhere; }
 
 /* Blog post: three columns (on-this-page links + CTA, article, sticky lead form) */

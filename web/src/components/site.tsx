@@ -1,6 +1,6 @@
 // Page frame shared by every page: head, announcement bar, header, footer. Ported from layout(),
 // announce_bar(), header() and footer() in build.py.
-import { C, LIVE, Page } from "../data.js";
+import { C, GLOBAL_SCHEMA, HEAD_META, LIVE, Page, POST_PAGES } from "../data.js";
 import { esc, link } from "../html.js";
 import { schemaFor } from "../schema.js";
 
@@ -95,7 +95,17 @@ function Footer({ root }: { root: string }) {
 /** The whole document. `main` is the page's own markup, already rendered and marked. */
 export function Document({ page, root, main }: { page: Page; root: string; main: string }) {
   const canonical = C.SITE + (page.src !== "404.html" ? page.path : "/");
-  const robots = !LIVE ? "noindex, nofollow" : page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+  // Same wording and order as Rank Math printed on the old site.
+  const robots = !LIVE ? "noindex, nofollow" : page.noindex ? "follow, noindex" : "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
+  // Social and date tags: the old page's values where there was one, otherwise the post's own data.
+  const hm = HEAD_META[page.path] || {};
+  const post = page.post_slug ? POST_PAGES.find((x) => x.slug === page.post_slug) : undefined;
+  const ogDesc = page.desc || hm.og_description || "";
+  const imageAlt = hm.og_image_alt || post?.og_alt;
+  const published = post?.published || hm.published;
+  const modified = post?.modified_time || hm.modified;
+  const section = post?.section || hm.section;
+  const tags = post?.tags || hm.tags || [];
   return (
     <html lang="en-US" className="no-js">
       <head>
@@ -106,23 +116,38 @@ export function Document({ page, root, main }: { page: Page; root: string; main:
         <meta name="robots" content={robots} />
         {page.canonical === false ? null : <link rel="canonical" href={canonical} />}
         <meta property="og:locale" content="en_US" />
-        <meta property="og:type" content="website" />
+        <meta property="og:type" content={hm.og_type || (page.path === "/" ? "website" : "article")} />
         <meta property="og:site_name" content="Pathfinders Advisors" />
         <meta property="og:title" content={page.title} />
-        {page.desc ? <meta property="og:description" content={page.desc} /> : null}
+        {ogDesc ? <meta property="og:description" content={ogDesc} /> : null}
         <meta property="og:url" content={canonical} />
+        {tags.map((t) => <meta key={t} property="article:tag" content={t} />)}
+        {section ? <meta property="article:section" content={section} /> : null}
+        {hm.og_updated_time ? <meta property="og:updated_time" content={hm.og_updated_time} /> : null}
         <meta property="og:image" content={page.og} />
+        <meta property="og:image:secure_url" content={page.og} />
+        {hm.og_image_width ? <meta property="og:image:width" content={hm.og_image_width} /> : null}
+        {hm.og_image_height ? <meta property="og:image:height" content={hm.og_image_height} /> : null}
+        {imageAlt ? <meta property="og:image:alt" content={imageAlt} /> : null}
+        {hm.og_image_type ? <meta property="og:image:type" content={hm.og_image_type} /> : null}
+        {published ? <meta property="article:published_time" content={published} /> : null}
+        {modified ? <meta property="article:modified_time" content={modified} /> : null}
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={page.title} />
+        {ogDesc ? <meta name="twitter:description" content={ogDesc} /> : null}
+        <meta name="twitter:image" content={page.og} />
         <meta name="theme-color" content="#003D51" />
         <link rel="icon" href={`${C.WP}2025/01/cropped-Pathfinders_hor_RGB-32x32.png`} sizes="32x32" />
         <link rel="icon" href={`${C.WP}2025/01/cropped-Pathfinders_hor_RGB-192x192.png`} sizes="192x192" />
         <link rel="apple-touch-icon" href={`${C.WP}2025/01/cropped-Pathfinders_hor_RGB-180x180.png`} />
+        <meta name="msapplication-TileImage" content={`${C.WP}2025/01/cropped-Pathfinders_hor_RGB-270x270.png`} />
         <link rel="alternate" type="application/rss+xml" title="Pathfinders Advisors » Feed" href={`${C.SITE}/feed/`} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700;800&display=swap" />
         <link rel="stylesheet" href={`${root}assets/css/style.css?v=${VERSION}`} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n" + schemaFor(page) + "\n" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "\n" + JSON.stringify(GLOBAL_SCHEMA).replace(/</g, "\\u003c") + "\n" }} />
       </head>
       <body className={`page-${page.nav || "404"}`}>
         {LIVE ? <template data-pf-mark="tracking-body"></template> : null}

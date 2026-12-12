@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { C, PHOTOS, POST_PAGES, PostPage, TAG_PAGES } from "../data.js";
 import { addHeadingIds, fillAlts, fmtDate, inBody, link, localLinks, unescapeHtml } from "../html.js";
 import { AuthorBox, CardGrid, CtaBand, LeadForm, POST_BY_SLUG, PostCta } from "../components/blocks.js";
-import { Route } from "../components/site.js";
+import { Icon, Route } from "../components/site.js";
 
 /** Two call-to-action cards inside the article: before the 3rd and the 6th h2, or after the
  *  4th paragraph when a post has fewer than three h2 headings. Same output as with_ctas(). */
@@ -23,6 +23,30 @@ function withCtas(body: string, root: string) {
   }
   return body;
 }
+
+/** Call-to-action boxes the old site added to single posts through WPCode, at the same spot in the text.
+ *  Snippet 23262 (post 21393): before the "Looking Ahead" heading. */
+const OLD_POST_CTAS: Record<string, { before: string; heading: string; text: string; button: string }> = {
+  "an-easy-to-use-college-planning-checklist-for-sophomores": {
+    before: "<h2><strong>Looking Ahead", heading: "Get Your Free College Planning Checklist",
+    text: "Our advisors will walk you through a personalized checklist tailored to your student grade level, goals, and timeline.",
+    button: "Get My Checklist",
+  },
+};
+
+function withOldCta(body: string, slug: string, root: string) {
+  const c = OLD_POST_CTAS[slug];
+  if (!c) return body;
+  if (body.split(c.before).length !== 2) throw new Error(`old CTA spot not found in ${slug}`);
+  const box = renderToStaticMarkup(
+    <aside className="post-cta" aria-label={c.heading}><div className="post-cta-icon" aria-hidden="true"><Icon name="arrow" /></div><div>
+      <h3>{c.heading}</h3><p>{c.text}</p>
+      <div className="btn-row"><a className="btn" href={`${root}contact-us/`}>{c.button} <Icon name="arrow" /></a></div></div></aside>);
+  return body.replace(c.before, box + c.before);
+}
+
+/** The five newest posts, as in the old post sidebar's "Recent Posts" list. */
+const recent = (x: PostPage) => [...POST_PAGES].filter((y) => y.slug !== x.slug).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
 
 function related(x: PostPage) {
   const all = new Set((x.categories || []).map((c) => c.slug));
@@ -46,7 +70,7 @@ export function PostPageView({ x, root, pagePath }: { x: PostPage; root: string;
   const cats = x.categories || [];
   const known = C.AUTHORS[x.author || ""];
   const by = known ? known.name || x.author! : C.TEAM_AUTHOR.name;
-  const [body, toc] = addHeadingIds(localLinks(fillAlts(x.body), root));
+  const [body, toc] = addHeadingIds(localLinks(fillAlts(withOldCta(x.body, x.slug, root)), root));
   const photo = PHOTOS.posts[x.slug];
   const base = photo ? `${root}assets/img/photos/${photo.name}` : "";
   const tagPaths = new Map(TAG_PAGES.map((t) => [t.name, t.path]));
@@ -78,6 +102,8 @@ export function PostPageView({ x, root, pagePath }: { x: PostPage; root: string;
             <div className="post-tags"><h2>Topics</h2><ul>
               {tags.map((t) => <li key={t}>{tagPaths.has(t) ? <a href={link(tagPaths.get(t)!, root)}>{t}</a> : t}</li>)}</ul></div>) : null}
           <AuthorBox post={x} root={root} />
+          <nav className="post-recent" aria-label="Recent posts"><h2>Recent posts</h2><ul>
+            {recent(x).map((y) => <li key={y.slug}><a href={link(y.path, root)}>{unescapeHtml(y.title)}</a><time dateTime={y.date}>{fmtDate(y.date)}</time></li>)}</ul></nav>
         </article>
         <aside className="post-right" id="post-form" aria-label="Contact form"><LeadForm /></aside>
       </div></div>

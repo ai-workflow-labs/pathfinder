@@ -46,6 +46,13 @@ for (const fix of data<{ fixes: { slug: string; remove: string }[] }>("content_f
 }
 export const PHOTOS = data<{ posts: Record<string, { name: string; alt: string; title: string }> }>("photos.json");
 export const IMAGE_ALTS = data<{ alts: Record<string, string> }>("image_alts.json").alts;
+/** Rank Math's social and date head tags from the old site, by path (tools/import_head_meta.py). */
+export type HeadMeta = { og_type?: string; og_image_width?: string; og_image_height?: string; og_image_type?: string; og_image_alt?: string;
+  og_updated_time?: string; published?: string; modified?: string; section?: string; tags?: string[]; og_description?: string };
+export const HEAD_META = data<Record<string, HeadMeta>>("head_meta.json");
+/** The site-wide schema block the old site added on every page through WPCode ("Global Schema Markup"),
+ *  copied unchanged from the old home page. It goes out as its own script, as it did there. */
+export const GLOBAL_SCHEMA = data<object>("global_schema.json");
 export const TAG_PAGES = data<{ slug: string; name: string; path: string; posts: string[] }[]>("tags.json");
 export const FAQ_PAGE = data<{ q: string; a: string[] }[]>("faq_page.json");
 export const TESTIMONIALS = data<{ name: string; meta?: string; text: string }[]>("testimonials.json");
