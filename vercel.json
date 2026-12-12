@@ -140,7 +140,7 @@
       "statusCode": 302
     },
     {
-      "source": "/members/:path+",
+      "source": "/members/(.*)",
       "destination": "https://pathfindersadvisors.lovable.app/login",
       "statusCode": 302
     },
